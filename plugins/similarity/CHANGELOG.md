@@ -5,12 +5,13 @@ All notable changes to this plugin will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.X.X (XX/XX/2025):
+## 0.6.0 (12/09/2026):
 ### Features
  - slightly improve loading logic of tuned model to generalize better
 
 ### Dependencies
  - supported Python versions are now 3.11 - 3.14
+ - requires `mml-core>=1.1.0`
  - `fid` distance no longer uses the `disp` argument of `scipy.linalg.sqrtm` (removed in scipy 1.18), which also 
    fixes the fallback computation for singular covariance products (previously assigned a tuple)
  - distances are stored via `DataFrame.loc` (setting new entries via `.at` is deprecated in pandas 3)
