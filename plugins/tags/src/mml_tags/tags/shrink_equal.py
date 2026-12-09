@@ -7,7 +7,6 @@
 import logging
 from collections import Counter
 
-import numpy as np
 import numpy.random
 
 from itertools import chain
@@ -17,7 +16,6 @@ from mml.core.data_preparation.task_creator import TaskCreator, implements_actio
 from mml.core.data_preparation.utils import TaskCreatorActions
 
 logger = logging.getLogger(__name__)
-
 
 
 @implements_action(TaskCreatorActions.SET_STATS)
@@ -46,7 +44,9 @@ def shrink_equal(self: TaskCreator, val_string: str, seed: str = "42") -> None:
             raise ValueError(f"Class {cls} has only {occ} samples, but {samples_per_class} were requested.")
     selected_samples = set()
     for cls in self.current_meta.idx_to_class.values():
-        cls_samples = [ s_id for s_id in chain(*self.current_meta.train_folds)
+        cls_samples = [
+            s_id
+            for s_id in chain(*self.current_meta.train_folds)
             if self.current_meta.idx_to_class[self.current_meta.train_samples[s_id][Modality.CLASS.value]] == cls
         ]
         # import IPython; IPython.embed()
@@ -62,5 +62,8 @@ def shrink_equal(self: TaskCreator, val_string: str, seed: str = "42") -> None:
 
     # update class occurrences
     self.current_meta.class_occ = Counter(
-        [self.current_meta.idx_to_class[self.current_meta.train_samples[s_id][Modality.CLASS]] for s_id in selected_samples]
+        [
+            self.current_meta.idx_to_class[self.current_meta.train_samples[s_id][Modality.CLASS]]
+            for s_id in selected_samples
+        ]
     )
