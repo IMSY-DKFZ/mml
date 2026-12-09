@@ -4,6 +4,6 @@
 # SPDX-License-Identifier: MIT
 #
 
-VERSION = (0, 5, 1)
+VERSION = (0, 6, 0)
 __version__ = ".".join(map(str, VERSION))
 __all__ = ["__version__", "LSFJobRunner", "LSFSubmissionRequirements"]

@@ -5,7 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 1.1.0 (XX/XX/2025)
+## 1.1.0 (12/09/2026):
+This release supports Python 3.11 - 3.14, moves to recent releases of the major dependencies and introduces (beta) 
+parameter efficient finetuning via `huggingface/peft`.
 
 ### Features
  - persistent model checkpoints now only rely on the MML format (instead of previously using the lightning format)
@@ -19,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - fixed incorrect handling of hydra choices in CONTINUE mode
  - fixed .env loading for non default system 
  - fixed re-calibration parameter handling in post-processing
+ - `peft.target_modules=auto` skips grouped convolutions (e.g. depthwise convolutions), which `peft` can not adapt 
+   with the configured rank, previously `peft=lora` failed for many timm models (e.g. ConvNeXt, EfficientNet)
 
 ### Dependencies
  - supported Python versions are now 3.11 - 3.14 (dropped end-of-life 3.10), CI tests all of them
@@ -26,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - relaxed exact version pins to compatible ranges and moved to recent releases: `quapy>=0.2,<0.3`, 
    `psrcal>=1.0,<2`, `segmentation-models-pytorch>=0.5,<0.7`, `hydra-core>=1.3.2,<1.4`, `kaggle>=1.7`, 
    `orjson>=3.9`, `p-tqdm>=1.4`, `pytest>=8`
+ - `peft>=0.15` is required
  - `albumentations` is fixed to `2.0.8`, the final MIT licensed release (its successor AlbumentationsX is AGPL)
  - adapted the `prior=quantify` calibration of post-processing to the `quapy` 0.2 API (behaviour unchanged) and 
    added CPU unit tests for it
