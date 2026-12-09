@@ -19,7 +19,7 @@ r: 8
 # default: auto
 #  - list of module names or regex expression of the module names to replace with LoRA
 #  - for example, ['q', 'v'] or '.*decoder.*(SelfAttention|EncDecAttention).*(q|v)$'
-#  - if "auto" will find all compatible layers
+#  - if "auto" will find all compatible layers (grouped convolutions, e.g. depthwise, are skipped)
 target_modules: auto
 ###
 # default: null

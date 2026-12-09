@@ -7,12 +7,12 @@ be trainable but all other backbone parameters will be frozen. Note that model h
 :class:`~mml.core.models.torch_base.BaseModel` for implementation details and
 `huggingface/peft <https://huggingface.co/docs/peft/index>`_ for the details of the library that ``MML`` leverages.
 Note that once peft is activated on a model this process is not reversible, any loading of the model will always use
-the originally configured peft method. The following example gives a good overview on som eof the configuration options:
+the originally configured peft method. The following example gives a good overview on some of the configuration options:
 
 lora
 ~~~~
 
-Low-Rank Adaptation (LoRA) is a PEFT method that decomposes a large matrix into two smaller low-rank matrices in the
+Low-Rank Adaptation (LoRA) is a PEFT method that decomposes a large matrix into two smaller low-rank matrices in
 some model layers. This drastically reduces the number of parameters that need to be fine-tuned.
 Please refer to the `docs <https://huggingface.co/docs/peft/main/en/package_reference/lora#peft.LoraConfig>`_ for all
 config options of LoRA.

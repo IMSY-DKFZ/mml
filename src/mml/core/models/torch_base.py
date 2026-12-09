@@ -191,7 +191,9 @@ class BaseModel(torch.nn.Module, ABC):
     @staticmethod
     def get_lora_compatible_layers(backbone: torch.nn.Module) -> List[str]:
         """
-        Helper function to extract all Lora compatible layers (from the peft library).
+        Helper function to extract all Lora compatible layers (from the peft library). Grouped convolutions (e.g.
+        depthwise convolutions) are skipped, since peft only supports them if the LoRA rank is divisible by the number
+        of groups.
 
         :param torch.nn.Module backbone: the model to extract layers from
         :return: list of strings the correspond to the respective layer names
@@ -199,6 +201,8 @@ class BaseModel(torch.nn.Module, ABC):
         layer_names = []
         for name, module in backbone.named_modules():
             # these are the currently LORA supported layers
+            if isinstance(module, torch.nn.Conv2d) and module.groups > 1:
+                continue
             if isinstance(module, (torch.nn.Linear, torch.nn.Embedding, torch.nn.Conv2d, Conv1D)):
                 layer_names.append(name)
         return layer_names

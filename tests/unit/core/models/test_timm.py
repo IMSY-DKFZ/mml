@@ -11,6 +11,7 @@ from peft import LoraConfig
 from mml.core.data_loading.task_attributes import Modality, RGBInfo, Sizes, TaskType
 from mml.core.data_loading.task_struct import TaskStruct
 from mml.core.models.timm import TimmGenericModel
+from mml.core.models.torch_base import BaseModel
 
 
 @pytest.mark.parametrize("model_name", ["resnet18", "vit_tiny_r_s16_p8_224"])
@@ -93,3 +94,25 @@ def test_timm_peft(model_name):
     c, h, w = model.input_size
     t = torch.rand(1, c, h, w)
     _ = model(t)
+
+
+def test_timm_peft_save_load(tmp_path, dummy_task_struct):
+    path = tmp_path / "model.mml"
+    model = TimmGenericModel(name="resnet18", pretrained=False, drop_rate=0.5)
+    model.add_head(task_struct=dummy_task_struct)
+    model.set_peft(peft_cfg=LoraConfig(r=8, target_modules="auto"))
+    with torch.no_grad():
+        # make the adapters non-trivial, LoRA initialises B with zeros so the adapter output would vanish
+        for name, param in model.backbone.named_parameters():
+            if "lora_B" in name:
+                param.fill_(0.1)
+    model.eval()
+    t = torch.rand(2, *model.input_size)
+    expected = model(t)[dummy_task_struct.name]
+    model.save_checkpoint(path)
+    loaded_model = BaseModel.load_checkpoint(path)
+    loaded_model.eval()
+    assert isinstance(loaded_model, TimmGenericModel)
+    assert loaded_model._peft_kwargs == model._peft_kwargs
+    assert loaded_model.count_parameters() == model.count_parameters()
+    assert torch.allclose(loaded_model(t)[dummy_task_struct.name], expected)
