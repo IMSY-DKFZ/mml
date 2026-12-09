@@ -87,7 +87,7 @@ class AbstractTaskDistanceScheduler(AbstractBaseScheduler, ABC):
         # saving of distance
         df = self.load_distances()
         # x = row (=index) and y = column within dataframe represent distance from x to y
-        df.at[source, target] = distance
+        df.loc[source, target] = distance
         df.to_csv(self.distance_file)
         logger.info(
             "Successfully finished distance computation for tasks "

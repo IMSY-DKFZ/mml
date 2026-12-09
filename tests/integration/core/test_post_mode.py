@@ -26,8 +26,8 @@ def test_postprocess_console(
     # need to monkeypatch prediction loading
     orig_load = torch.load
 
-    def mock_torch_load(path):
-        return orig_load(dummy_fake_predictions_path)
+    def mock_torch_load(path, **kwargs):
+        return orig_load(dummy_fake_predictions_path, **kwargs)
 
     monkeypatch.setattr(torch, "load", mock_torch_load)
 

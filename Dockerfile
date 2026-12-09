@@ -1,4 +1,4 @@
-FROM nvidia/cuda:11.7.1-base-ubuntu22.04
+FROM nvidia/cuda:13.0.3-base-ubuntu24.04
 
 # Avoid Docker build freeze due to region selection
 ENV DEBIAN_FRONTEND=noninteractive
@@ -19,7 +19,7 @@ RUN wget -O Miniforge3.sh https://github.com/conda-forge/miniforge/releases/late
  && . "opt/conda/etc/profile.d/conda.sh" \
  && conda update -y -n base conda \
  && conda activate \
- && conda install -y python=3.10
+ && conda install -y python=3.13
 
 # Copy necessary files
 WORKDIR /mml

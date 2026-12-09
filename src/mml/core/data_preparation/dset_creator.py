@@ -10,7 +10,7 @@ import shutil
 import tempfile
 from functools import partial
 from pathlib import Path
-from typing import Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 import cv2
 import numpy as np
@@ -29,13 +29,57 @@ from mml.core.scripts.exceptions import MMLMisconfigurationException
 
 logger = logging.getLogger(__name__)
 
-try:
-    from kaggle import api as kaggle_api
+# the kaggle api is imported lazily (see _get_kaggle_api), since importing it triggers an authentication attempt that
+# prints instructions to the console whenever no credentials are present
+kaggle_api = None
 
-    _kaggle_available = True
-except OSError:
-    _kaggle_available = False
-    kaggle_api = None
+
+def _get_kaggle_api() -> Optional[Any]:
+    """
+    Imports the kaggle api on first use.
+
+    :return: the kaggle api object, or None if kaggle is not available
+    """
+    global kaggle_api
+    if kaggle_api is None:
+        try:
+            from kaggle import api
+        except (OSError, ImportError, SystemExit):
+            # kaggle < 1.7 raised during import if no credentials were provided
+            return None
+        kaggle_api = api
+    return kaggle_api
+
+
+def _check_data_kind(data_kind: Any) -> None:
+    """
+    Validates a data kind. Membership tests on enums with non-members raise ``TypeError`` up to Python 3.11, but
+    return ``False`` from 3.12 onwards, hence the conversion attempt for consistent behaviour.
+
+    :param data_kind: a :class:`DataKind` or one of its values
+    :raises ValueError: if data_kind is invalid
+    """
+    try:
+        DataKind(data_kind)
+    except ValueError:
+        raise ValueError(f"data_kind {data_kind} invalid") from None
+
+
+def _kaggle_authenticate() -> bool:
+    """
+    Authenticates the kaggle api. Since kaggle 1.7 missing credentials no longer fail the import, but the api exits
+    the interpreter (``SystemExit``) upon the first unauthenticated call, which is caught here.
+
+    :return: whether authentication succeeded
+    """
+    api = _get_kaggle_api()
+    if api is None:
+        return False
+    try:
+        api.authenticate()
+    except (Exception, SystemExit):  # noqa: BLE001
+        return False
+    return True
 
 
 WIP_FILE_NAME = "wip.txt"
@@ -110,8 +154,7 @@ class DSetCreator:
         :param Optional[str] md5: (optional) md5 sum of the downloaded obj
         :return: a reference to the created archive, may be used to modify keep_top_dir before extraction
         """
-        if data_kind not in DataKind:
-            raise ValueError(f"data_kind {data_kind} invalid")
+        _check_data_kind(data_kind)
         prep_utils.download_file(path_to_store=self.download_path, download_url=url, file_name=file_name)
         archive = DataArchive(path=self.download_path / file_name, md5sum=md5, kind=data_kind)
         archive.check_hash()
@@ -132,14 +175,13 @@ class DSetCreator:
         :param DataKind data_kind: (optional) type of the data
         :return: a List of references to the created archives, may be used to modify keep_top_dir before extraction
         """
-        if not _kaggle_available:
+        if not _kaggle_authenticate():
             raise MMLMisconfigurationException(
                 "Kaggle authentication failed. Make sure to provide "
                 "credential either through mml.env file or otherwise "
                 "(see https://github.com/Kaggle/kaggle-api)."
             )
-        if data_kind not in DataKind:
-            raise ValueError(f"data_kind {data_kind} invalid")
+        _check_data_kind(data_kind)
         target = self.download_path / "kaggle"
         if target.exists():
             raise RuntimeError(
@@ -179,8 +221,7 @@ class DSetCreator:
         :param str md5: (optional) md5 sum of the downloaded obj, only effective for non-folder files
         :return: a reference to the created archive, may be used to modify keep_top_dir before extraction
         """
-        if data_kind not in DataKind:
-            raise ValueError(f"data_kind {data_kind} invalid")
+        _check_data_kind(data_kind)
         path = self.download_path / file_name
         if not path.exists():
             raise ValueError(

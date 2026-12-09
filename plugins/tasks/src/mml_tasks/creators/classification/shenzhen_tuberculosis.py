@@ -12,7 +12,7 @@ from mml.core.data_preparation.dset_creator import DSetCreator
 from mml.core.data_preparation.registry import register_dsetcreator, register_taskcreator
 from mml.core.data_preparation.task_creator import TaskCreator
 
-REFERENCE = """
+REFERENCE = r"""
 @article{Jaeger2014TwoPC,
   title={Two public chest X-ray datasets for computer-aided screening of pulmonary diseases.},
   author={Stefan Jaeger and Sema Candemir and S. Antani and Y{\`i}-Xi{\'a}ng J W{\'a}ng and Pu-Xuan Lu and George R. Thoma},

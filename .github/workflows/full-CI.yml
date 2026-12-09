@@ -6,17 +6,23 @@ on:
     branches:
       - main
 
+env:
+  # runners have no GPU, CPU-only torch wheels avoid downloading the CUDA libraries
+  TORCH_INDEX_URL: https://download.pytorch.org/whl/cpu
+  # python version for single-version jobs (lint, plugins, coverage upload)
+  MAIN_PYTHON: "3.13"
+
 jobs:
 
   test_and_coverage:
-    name: Test and lint
+    name: Test (${{ matrix.operating-system }}, ${{ matrix.python-version }})
     runs-on: ${{ matrix.operating-system }}
     timeout-minutes: 60
     strategy:
       matrix:
         operating-system: [ubuntu-latest]
-        python-version: ["3.10"]
-      fail-fast: true
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+      fail-fast: false
     steps:
     - name: Checkout
       uses: actions/checkout@v5
@@ -28,7 +34,9 @@ jobs:
         cache-dependency-path: setup.cfg
 
     - name: Install all dependencies
-      run: pip install .[dev]
+      run: |
+        pip install torch torchvision --index-url $TORCH_INDEX_URL
+        pip install .[dev]
 
     - name: Run PyTest
       run: |
@@ -38,14 +46,14 @@ jobs:
 
     - name: Upload pytest test results
       # Use always() to always run this step to publish test results when there are test failures
-      if: ${{ always() }} && matrix.operating-system == 'ubuntu-latest' && matrix.python-version == '3.10'
+      if: always() && matrix.operating-system == 'ubuntu-latest'
       uses: actions/upload-artifact@v5
       with:
         name: pytest-results-${{ matrix.python-version }}
         path: unit_test_report.xml
 
     - name: Upload coverage reports to Codecov
-      if: matrix.operating-system == 'ubuntu-latest' && matrix.python-version == '3.10'
+      if: matrix.operating-system == 'ubuntu-latest' && matrix.python-version == env.MAIN_PYTHON
       uses: codecov/codecov-action@v5
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
@@ -54,20 +62,21 @@ jobs:
     name: Check code formatting with ruff and pylint
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    
+
     steps:
     - name: Checkout
       uses: actions/checkout@v5
     - name: Set up Python
       uses: actions/setup-python@v6
       with:
-        python-version: "3.10"
+        python-version: ${{ env.MAIN_PYTHON }}
         cache: 'pip'
         cache-dependency-path: setup.cfg
 
     - name: Install all requirements
       run: |
-        pip install ruff
+        # keep in sync with the ruff pin of the dev extra in setup.cfg
+        pip install ruff==0.17.6
         pip install pylint pylint-exit anybadge
 
     - name: Run checks
@@ -81,10 +90,10 @@ jobs:
         echo "Pylint score is $PYLINT_SCORE"
 
   build_docker:
-    name: Test docker build 
+    name: Test docker build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    
+    timeout-minutes: 30
+
     steps:
       - name: Check out the repo
         uses: actions/checkout@v5
@@ -101,7 +110,7 @@ jobs:
   test_plugins:
     name: Test mml plugins
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
     - name: Checkout
@@ -109,9 +118,11 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v6
       with:
-        python-version: "3.10"
+        python-version: ${{ env.MAIN_PYTHON }}
     - name: Install mml-core
-      run: pip install .[dev]
+      run: |
+        pip install torch torchvision --index-url $TORCH_INDEX_URL
+        pip install .[dev]
     - name: Iterate over plugins
       run: |
         cd plugins
@@ -125,4 +136,4 @@ jobs:
         done < index.txt
         echo "Tested all plugins from plugins/index.txt"
 
-    
+

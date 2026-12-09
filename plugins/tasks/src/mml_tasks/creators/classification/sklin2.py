@@ -13,7 +13,7 @@ from mml.core.data_preparation.registry import register_dsetcreator, register_ta
 from mml.core.data_preparation.task_creator import TaskCreator
 from mml.core.data_preparation.utils import get_iterator_and_mapping_from_image_dataset
 
-REFERENCE = """
+REFERENCE = r"""
 @article{Faria2019LightFI,
   title={Light Field Image Dataset of Skin Lesions},
   author={S{\'e}rgio M. M. Faria and Jose N. Filipe and Pedro M. M. Pereira and Luis M. N. Tavora and Pedro A. Amado 

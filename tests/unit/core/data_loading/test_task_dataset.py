@@ -114,3 +114,7 @@ def test_caching(dummy_meta_class_path, monkeypatch, image):
     monkeypatch.setattr(target=cv2, name="imread", value=imread_error)
     for _ in ds:
         pass
+    # the cache must hold the actual images (filled by worker processes), not an empty (all zero) buffer
+    assert ds.shared_array is not None
+    for cached in ds.shared_array:
+        np.testing.assert_array_equal(cached, cv2.cvtColor(image, cv2.COLOR_BGR2RGB))

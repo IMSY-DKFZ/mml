@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Bug fixes
  - fixed an incorrect object reference in `redistribute_splits`
 
+### Dependencies
+ - supported Python versions are now 3.11 - 3.14
+
 ## 0.6.1 (12/19/2024):
 Public release version.
 

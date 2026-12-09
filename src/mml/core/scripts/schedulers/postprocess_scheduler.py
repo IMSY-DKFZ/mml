@@ -11,8 +11,6 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import omegaconf
-import quapy
-import quapy.data.datasets
 import sklearn.base
 import torch
 import torch.nn as nn
@@ -32,6 +30,49 @@ from mml.core.scripts.utils import ARG_SEP, TAG_SEP, LearningPhase
 importlib.reload(warnings)
 
 logger = logging.getLogger(__name__)
+
+
+class _IdentityClassifier(sklearn.base.BaseEstimator, sklearn.base.ClassifierMixin):
+    """Pre-fitted dummy classifier for quapy, whose 'predictions' are the given class probabilities themselves."""
+
+    def __init__(self, n_classes: int = 2):
+        self.n_classes = n_classes
+        self.classes_ = np.arange(n_classes)
+
+    def fit(self, X, y=None):
+        return self
+
+    def predict_proba(self, X):
+        return X
+
+    def predict(self, X):
+        return np.argmax(self.predict_proba(X), axis=1)
+
+
+def quantify_prior(
+    train_probs: torch.Tensor, train_labels: torch.Tensor, unlabelled_probs: torch.Tensor, num_classes: int
+) -> np.ndarray:
+    """
+    Estimates the class prevalences of unlabelled data via adjusted classify & count (quapy ``ACC``), using already
+    computed model probabilities. The labelled data is used to estimate the misclassification rates of the model.
+
+    :param train_probs: class probabilities of labelled samples, shape (N, num_classes)
+    :param train_labels: true labels of these samples, shape (N,)
+    :param unlabelled_probs: class probabilities of unlabelled samples, shape (M, num_classes)
+    :param num_classes: number of classes
+    :return: estimated prior, strictly positive and summing to one, shape (num_classes,)
+    """
+    X = train_probs.detach().cpu().numpy()
+    y = train_labels.detach().cpu().numpy()
+    # the identity classifier is "pre-fitted", the labelled data serves to estimate misclassification rates only
+    quapy_model = ACC(_IdentityClassifier(num_classes), fit_classifier=False, val_split=(X, y))
+    quapy_model.fit(X, y)
+    prior = np.asarray(quapy_model.quantify(unlabelled_probs.detach().cpu().numpy()), dtype=float)
+    if prior.shape != (num_classes,):
+        raise RuntimeError(f"Quantification returned prior of shape {prior.shape}, expected ({num_classes},).")
+    # to avoid any zero division we assume a minimum probability
+    prior = np.clip(prior, a_min=1e-8, a_max=None)
+    return prior / np.sum(prior)
 
 
 @beta("Postprocessing mode is in beta.")
@@ -104,14 +145,16 @@ class PostprocessScheduler(AbstractBaseScheduler):
         ]
         for pred in predictions:
             # load prediction
-            all_splits_prediction = torch.load(model.predictions[pred])
+            all_splits_prediction = torch.load(model.predictions[pred], weights_only=False)
             # we use the validation split as base for inferring calibration parameters
             if DataSplit.VAL.value not in all_splits_prediction or len(all_splits_prediction[DataSplit.VAL.value]) == 0:
                 raise RuntimeError(
                     f"No predictions have been made on validation data for model @ {model._stored}"
                     f"and prediction on {pred} (@ {model.predictions[pred]})."
                 )
-            if (len(all_splits_prediction[DataSplit.TEST.value]) == 0) and (len(all_splits_prediction[DataSplit.UNLABELLED.value]) == 0):
+            if (len(all_splits_prediction[DataSplit.TEST.value]) == 0) and (
+                len(all_splits_prediction[DataSplit.UNLABELLED.value]) == 0
+            ):
                 warnings.warn(
                     f"No predictions have been made on unlabeled & test data for model @ {model._stored}"
                     f"and prediction on {pred} (@ {model.predictions[pred]}). Will omit re-calibration."
@@ -148,40 +191,12 @@ class PostprocessScheduler(AbstractBaseScheduler):
                             "unlabeled data prevalences."
                         )
                         use_as_train_split = DataSplit.VAL
-                    # convert data to qp format
-                    qp_train_data = quapy.data.LabelledCollection(
-                        torch.softmax(all_logits[use_as_train_split], dim=1),
-                        all_labels[use_as_train_split],
-                        classes=list(range(self.get_struct(self.pivot).num_classes)),
+                    prior = quantify_prior(
+                        train_probs=torch.softmax(all_logits[use_as_train_split], dim=1),
+                        train_labels=all_labels[use_as_train_split],
+                        unlabelled_probs=torch.softmax(all_logits[DataSplit.UNLABELLED], dim=1),
+                        num_classes=self.get_struct(self.pivot).num_classes,
                     )
-                    qp_test_data = quapy.data.LabelledCollection(
-                        [], [], classes=list(range(self.get_struct(self.pivot).num_classes))
-                    )
-                    qp_dset = quapy.data.base.Dataset(training=qp_train_data, test=qp_test_data)
-
-                    # define dummy classifier to be used with quapy
-                    class IdentityClassifier(sklearn.base.BaseEstimator, sklearn.base.ClassifierMixin):
-                        def __init__(self, n_classes=2):
-                            self.n_classes = n_classes
-                            self.classes_ = np.arange(n_classes)
-
-                        def fit(self, X, y=None):
-                            return self
-
-                        def predict_proba(self, X):
-                            return X
-
-                        def predict(self, X):
-                            probas = self.predict_proba(X)
-                            return np.argmax(probas, axis=1)
-
-                    identity_class = IdentityClassifier(self.get_struct(self.pivot).num_classes)
-                    quapy_model = ACC(identity_class)
-                    quapy_model.fit(qp_dset.training)
-                    prior = quapy_model.quantify(torch.softmax(all_logits[DataSplit.UNLABELLED], dim=1))
-                    # to avoid any zero division we assume a minimum probability
-                    prior = np.clip(prior, a_min=1e-8, a_max=None)
-                    prior = prior / np.sum(prior)
             elif isinstance(self.cfg.mode.prior, list) or isinstance(self.cfg.mode.prior, ListConfig):
                 # use given priors
                 prior = list(self.cfg.mode.prior)
@@ -248,7 +263,7 @@ class PostprocessScheduler(AbstractBaseScheduler):
         with tqdm(total=sum(map(len, self.models.values())), desc="Evaluating single models:") as pbar:
             for task in self.models:
                 for model_idx, model in enumerate(self.models[task]):
-                    preds = torch.load(model.predictions[self.pivot])
+                    preds = torch.load(model.predictions[self.pivot], weights_only=False)
                     # re-arrange test split based on ID
                     test_preds = {item["sample_id"]: item for item in preds[DataSplit.TEST.value]}
                     try:
@@ -337,7 +352,7 @@ class PostprocessScheduler(AbstractBaseScheduler):
         all_final_logits = {DataSplit.TEST: [], DataSplit.UNLABELLED: []}
         unlabeles_sample_ids = None
         for task, model_idx in best_ensemble:
-            preds = torch.load(self.models[task][model_idx].predictions[self.pivot])
+            preds = torch.load(self.models[task][model_idx].predictions[self.pivot], weights_only=False)
             for split in [DataSplit.TEST, DataSplit.UNLABELLED]:
                 # re-arrange split based on ID
                 try:

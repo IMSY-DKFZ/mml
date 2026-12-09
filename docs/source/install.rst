@@ -18,7 +18,7 @@ as virtual environment manager, but remain fully ``pip`` compatible
 .. code-block:: bash
 
     conda update -n base -c defaults conda  # OPTIONAL: update conda
-    conda create --yes --name mml python=3.10  # create environment, choose python version
+    conda create --yes --name mml python=3.13  # create environment, choose python version
     conda activate mml  # activate environment, start runs later on with activated environment
 
 Now install the core of `mml` via

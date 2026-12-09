@@ -52,7 +52,7 @@ Contact: patrick.godau@dkfz-heidelberg.de
 Create a virtual environment (e.g. using [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html)) as follows:
 
 ```commandline
-conda create -n mml python=3.10
+conda create -n mml python=3.13
 conda activate mml
 ```
 
