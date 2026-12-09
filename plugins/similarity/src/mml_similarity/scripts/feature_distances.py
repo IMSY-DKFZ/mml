@@ -148,13 +148,13 @@ def calculate_frechet_inception_distance(
     diff = mu1 - mu2
 
     # Product might be almost singular
-    covmean, _ = scipy.linalg.sqrtm(sigma1.dot(sigma2), disp=False)
+    covmean = scipy.linalg.sqrtm(sigma1.dot(sigma2))
     if not np.isfinite(covmean).all():
         logger.warning(
             f"fid calculation produces singular product; adding {distance_cfg.eps} to diagonal of cov estimates"
         )
         offset = np.eye(sigma1.shape[0]) * distance_cfg.eps
-        covmean = scipy.linalg.sqrtm((sigma1 + offset).dot(sigma2 + offset), disp=False)
+        covmean = scipy.linalg.sqrtm((sigma1 + offset).dot(sigma2 + offset))
 
     # Numerical error might give slight imaginary component
     if np.iscomplexobj(covmean):

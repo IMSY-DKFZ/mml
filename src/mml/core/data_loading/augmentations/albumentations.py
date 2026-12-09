@@ -124,14 +124,12 @@ class AlbumentationsAugmentationModule(AugmentationModule):
             elif transform_name == "ImageNetAA":
                 transform: Transform = A.load(IMAGENET_AA_PATH)  # type: ignore
             else:
-                transform = A.from_dict(  # type: ignore
-                    {
-                        "transform": {
-                            "__class_fullname__": "albumentations.augmentations.transforms." + transform_name,
-                            **transform_args,
-                        }
-                    }
-                )
+                # instantiate directly (instead of A.from_dict), since deserialization in albumentations>=2.0.8
+                # defaults a missing `p` to 0.5 instead of the transform's own default (e.g. 1.0 for Resize)
+                transform_class = getattr(A, transform_name, None)
+                if transform_class is None or not isinstance(transform_class, type):
+                    raise KeyError(f"Unknown albumentations transform {transform_name}.")
+                transform = transform_class(**transform_args)
             transforms.append(transform)
         return transforms
 

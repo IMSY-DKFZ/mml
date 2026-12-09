@@ -18,6 +18,7 @@ import torch
 from colorama import Back, Fore, Style
 from hydra.core.hydra_config import HydraConfig
 from hydra.utils import instantiate
+from lightning.fabric.plugins.io.torch_io import TorchCheckpointIO
 from lightning.pytorch.callbacks import ModelCheckpoint
 from lightning.pytorch.tuner import Tuner
 from lightning_fabric.utilities.seed import seed_everything
@@ -39,6 +40,23 @@ from mml.core.scripts.exceptions import MMLMisconfigurationException
 from mml.core.scripts.utils import ARG_SEP, TAG_SEP, catch_time, throttle_logging
 
 logger = logging.getLogger(__name__)
+
+
+class MMLCheckpointIO(TorchCheckpointIO):
+    """
+    Checkpoint IO for the trainers created by mml. Checkpoints written by mml hold the hyperparameters of the
+    :class:`~mml.core.models.lightning_single_frame.SingleFrameLightningModule` (task structs, configs, paths), which
+    are rejected by ``torch.load(weights_only=True)``. Since lightning 2.6 internal checkpoint restores (e.g. during
+    learning rate finding) no longer default to ``weights_only=False``, so this plugin restores that default for the
+    (trusted) checkpoints that mml writes itself. Explicitly requested ``weights_only=True`` is respected.
+    """
+
+    def load_checkpoint(self, path, map_location=None, weights_only: Optional[bool] = None):
+        if weights_only is None:
+            weights_only = False
+        if map_location is None:
+            return super().load_checkpoint(path, weights_only=weights_only)
+        return super().load_checkpoint(path, map_location=map_location, weights_only=weights_only)
 
 
 class AbstractBaseScheduler(metaclass=abc.ABCMeta):
@@ -600,7 +618,11 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
         else:
             # no exp logger specified
             exp_logger = None
-        trainer = instantiate(self.cfg.trainer, logger=exp_logger, callbacks=cbs, enable_checkpointing=True)
+        # mml checkpoints contain hyperparameters that require weights_only=False, see MMLCheckpointIO
+        extra_kwargs = {} if "plugins" in self.cfg.trainer else {"plugins": [MMLCheckpointIO()]}
+        trainer = instantiate(
+            self.cfg.trainer, logger=exp_logger, callbacks=cbs, enable_checkpointing=True, **extra_kwargs
+        )
         if resume:
             trainer.ckpt_path = resume
         return trainer

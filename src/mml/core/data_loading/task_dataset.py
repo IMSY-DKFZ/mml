@@ -139,9 +139,19 @@ class TaskDataset(Dataset):
             # disable transforms
             tmp_bkp = self.transform
             self.transform = None
+            # the cache is shared with worker processes by inheriting memory, which requires the "fork" start method
+            # (default on Linux up to Python 3.13, with "forkserver" or "spawn" workers would fill copies of the cache)
+            mp_context = None
+            if num_workers > 0:
+                if "fork" in mp.get_all_start_methods():
+                    mp_context = mp.get_context("fork")
+                else:
+                    logger.warning("Cache filling with workers requires the fork start method, using main process.")
+                    num_workers = 0
             # create a simple dataloader that needs no sampler nor batching / collating /memory pinning / ...
             dl = DataLoader(
                 self,
+                multiprocessing_context=mp_context,
                 batch_size=None,
                 shuffle=False,
                 sampler=None,

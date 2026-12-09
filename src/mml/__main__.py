@@ -39,6 +39,40 @@ pl_logger.setLevel(logging.NOTSET)
 logger = logging.getLogger("mml")
 
 
+def _patch_hydra_argparse_py314() -> None:
+    """
+    Python 3.14 validates argparse help strings, which hydra-core < 1.4 violates with its lazily rendered help of the
+    ``--shell-completion`` argument ("ValueError: badly formed help string"). This mirrors the fix of hydra 1.4, which
+    temporarily disables the validation while hydra builds its argument parser. Remove once hydra-core>=1.4 is required.
+    """
+    if sys.version_info < (3, 14) or int(hydra.__version__.split(".")[1]) >= 4:
+        return
+    import argparse
+    import functools
+    import importlib
+
+    # note: `import hydra.main` would resolve to the function exported by hydra/__init__, not the module
+    hydra_main = importlib.import_module("hydra.main")
+    original_get_args_parser = hydra_main.get_args_parser
+    if getattr(original_get_args_parser, "_mml_patched", False):
+        return
+
+    @functools.wraps(original_get_args_parser)
+    def get_args_parser(*args, **kwargs):
+        original_check_help = argparse.ArgumentParser._check_help  # type: ignore[attr-defined]
+        argparse.ArgumentParser._check_help = lambda self, action: None  # type: ignore[attr-defined]
+        try:
+            return original_get_args_parser(*args, **kwargs)
+        finally:
+            argparse.ArgumentParser._check_help = original_check_help  # type: ignore[attr-defined]
+
+    get_args_parser._mml_patched = True  # type: ignore[attr-defined]
+    hydra_main.get_args_parser = get_args_parser
+
+
+_patch_hydra_argparse_py314()
+
+
 def wrapped_mml() -> float:
     """
     Wraps the mml main function with environmental loading. So first sets constants of third party libraries and loads

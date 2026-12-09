@@ -181,7 +181,7 @@ class AllTasksInfos:
                 for task in kwargs[attr]:
                     if kwargs[attr][task]:
                         kwargs[attr][task] = set(
-                            [Keyword.from_str(_kw.strip(" \[\]'")) for _kw in kwargs[attr][task].split(",")]
+                            [Keyword.from_str(_kw.strip(r" \[\]'")) for _kw in kwargs[attr][task].split(",")]
                         )
             elif attr == "task_types":  # Dict[str, TaskType]
                 kwargs[attr] = {task: TaskType(entry) for task, entry in kwargs[attr].items() if isinstance(entry, str)}

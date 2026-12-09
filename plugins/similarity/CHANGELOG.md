@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Features
  - slightly improve loading logic of tuned model to generalize better
 
+### Dependencies
+ - supported Python versions are now 3.11 - 3.14
+ - `fid` distance no longer uses the `disp` argument of `scipy.linalg.sqrtm` (removed in scipy 1.18), which also 
+   fixes the fallback computation for singular covariance products (previously assigned a tuple)
+ - distances are stored via `DataFrame.loc` (setting new entries via `.at` is deprecated in pandas 3)
+
 ## 0.5.3 (03/25/2025):
 Fix `fed` distance fim loading with new default value for `torch.load` in torch 2.6
 

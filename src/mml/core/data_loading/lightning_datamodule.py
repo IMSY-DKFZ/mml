@@ -5,6 +5,7 @@
 #
 
 import logging
+import multiprocessing as mp
 import warnings
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
@@ -368,6 +369,10 @@ class MultiTaskDataModule(lightning.LightningDataModule):
                 True
                 # it seems like there is some issue with deleting registered open files https://github.com/pytorch/pytorch/issues/91252
             )
+            # Python 3.14 changed the default start method on Linux from "fork" to "forkserver", which pickles the
+            # dataset (including a potentially large image cache) for each worker, so keep forking where available
+            if "fork" in mp.get_all_start_methods():
+                kwargs["multiprocessing_context"] = mp.get_context("fork")
         # during training
         if phase == LearningPhase.TRAIN:
             ds: TaskDataset = self.task_datasets[task_name][LearningPhase.TRAIN]

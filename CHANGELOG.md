@@ -20,6 +20,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - fixed .env loading for non default system 
  - fixed re-calibration parameter handling in post-processing
 
+### Dependencies
+ - supported Python versions are now 3.11 - 3.14 (dropped end-of-life 3.10), CI tests all of them
+ - Python 3.15 is not yet supported as `scikit-image` provides no wheels for it so far
+ - relaxed exact version pins to compatible ranges and moved to recent releases: `quapy>=0.2,<0.3`, 
+   `psrcal>=1.0,<2`, `segmentation-models-pytorch>=0.5,<0.7`, `hydra-core>=1.3.2,<1.4`, `kaggle>=1.7`, 
+   `orjson>=3.9`, `p-tqdm>=1.4`, `pytest>=8`
+ - `albumentations` is fixed to `2.0.8`, the final MIT licensed release (its successor AlbumentationsX is AGPL)
+ - adapted the `prior=quantify` calibration of post-processing to the `quapy` 0.2 API (behaviour unchanged) and 
+   added CPU unit tests for it
+ - `ruff` is pinned and its rule selection made explicit, to avoid CI breaking with new ruff default rules
+ - albumentations transforms from configs are instantiated directly: albumentations 2.0.8 deserialization defaults 
+   a missing `p` to 0.5, which would have randomly skipped preprocessing and augmentation steps (e.g. resizing)
+ - trainers use a `MMLCheckpointIO` plugin, since lightning 2.6 restores internal checkpoints (e.g. during learning 
+   rate finding) with `torch.load(weights_only=True)`, rejecting the hyperparameters stored by mml
+ - image cache filling and dataloader workers explicitly use the `fork` start method where available: the default 
+   changed to `forkserver` with Python 3.14 (and is `spawn` on macOS), where workers filled copies of the shared 
+   cache, leaving it empty (all zero images)
+ - workaround for hydra-core 1.3 being incompatible with the argparse help validation of Python 3.14 (fixed in 
+   upcoming hydra 1.4)
+ - kaggle is imported lazily, recent versions print authentication instructions to the console upon import
+ - fixed an invalid escape sequence in `mml.interactive.planning` (`SyntaxWarning` with Python 3.12+)
+ - kaggle downloads without credentials raise a `MMLMisconfigurationException` again (recent `kaggle` versions no 
+   longer fail on import but exit the interpreter upon the first unauthenticated call)
+ - invalid `data_kind` arguments of `DSetCreator` consistently raise `ValueError` across Python versions (enum 
+   membership semantics changed with Python 3.12)
+
 ## 1.0.4 (05/02/2025):
 This patch transitions the testing strategy from GPU based to purely CPU tests. 
 

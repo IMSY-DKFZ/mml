@@ -11,6 +11,11 @@ ToDo summary
 ### Bug fixes
  - fixes issue #16, an incorrect download url in the idle_action_recognition task
  - fix creation issue with ISIC20 task because of incorrect iterator
+ - BibTeX references of `shenzhen_tuberculosis` and `sklin2` are raw strings (accents were partially lost and 
+   invalid escape sequences raise `SyntaxWarning` with Python 3.12+)
+
+### Dependencies
+ - supported Python versions are now 3.11 - 3.14
 
 ## 0.6.0 (12/19/2024):
 Public release version after last license compatibility fixes. Includes a renaming from mml-data to mml-tasks!
