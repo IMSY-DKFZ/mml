@@ -1,4 +1,4 @@
-FROM nvidia/cuda:13.0.3-base-ubuntu24.04
+FROM nvidia/cuda:13.5.0-base-ubuntu24.04
 
 # Avoid Docker build freeze due to region selection
 ENV DEBIAN_FRONTEND=noninteractive
