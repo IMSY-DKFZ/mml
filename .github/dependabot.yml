@@ -1,39 +1,54 @@
-# Manage Dependabot version updates
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+# Dependabot policy for mml (a library, not an application):
+#  - pip: only propose a change if a new release is NOT covered by the current specifier
+#    (i.e. an upper cap or exact pin blocks it). Lower bounds are raised manually when needed.
+#  - unbounded dependencies are not covered here, breakage from those is caught by the
+#    weekly-latest-deps workflow
+# See https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 
 version: 2
 updates:
-  # Enable version updates for python
   - package-ecosystem: "pip"
-    # Look for `setup.cfg` in the `root` directory
-    directory: "/"
-    # Check for updates once a month
+    directory: "/"                       # setup.cfg of mml-core (plugins only have unbounded deps + mml-core floor)
     schedule:
       interval: "monthly"
-    pull-request-branch-name:
-      # Separate sections of the branch name with a slash
-      separator: /
-    # Allow up to 5 open pull requests for pip dependencies
+    versioning-strategy: increase-if-necessary
+    cooldown:
+      default-days: 7                    # let fresh releases settle (and get yanked) before proposing them
     open-pull-requests-limit: 5
-    assignees:
-      - "godaup"
-    # Combine all dependencies into a single pull request
+    pull-request-branch-name:
+      separator: /
+    labels: ["dependencies", "python"]
+    assignees: ["godaup"]
+    ignore:
+      # frozen on purpose: 2.0.8 is the final MIT release, successor AlbumentationsX is AGPL
+      - dependency-name: "albumentations"
     groups:
-      python-packages:
-        patterns:
-          - "*"
+      # dev tooling can be bumped together without risk for users
+      dev-tools:
+        patterns: ["ruff", "pytest*", "mypy", "pylint", "tox", "isort", "types-*"]
+      # everything else gets one PR per dependency, each cap lift is an individual decision
 
-  # Enable version updates for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"
-    # Check for updates once a month
     schedule:
       interval: "monthly"
     pull-request-branch-name:
-      # Separate sections of the branch name with a slash
       separator: /
-    # Allow up to 5 open pull requests for GitHub Actions
-    open-pull-requests-limit: 5
-    assignees:
-      - "godaup"
+    labels: ["dependencies", "github_actions"]
+    assignees: ["godaup"]
+    groups:
+      actions:
+        patterns: ["*"]                  # merged reliably so far, one PR instead of several per month
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    pull-request-branch-name:
+      separator: /
+    labels: ["dependencies"]
+    assignees: ["godaup"]
+    ignore:
+      # CUDA major versions must match the torch wheels, update deliberately
+      - dependency-name: "nvidia/cuda"
+        update-types: ["version-update:semver-major"]
