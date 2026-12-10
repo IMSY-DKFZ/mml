@@ -1,0 +1,35 @@
+# Weekly canary: mml-core CPU tests against the latest releases of all (mostly unbounded) dependencies.
+# Dependabot only watches version caps, this catches breaking releases of unbounded dependencies early.
+# Kept lightweight on purpose: single job, newest supported Python, core only, no cache, no artifacts.
+
+name: weekly latest dependencies
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"  # Mondays 04:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-latest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+    - uses: actions/checkout@v5
+    - name: Set up Python 3.14 (newest supported)
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.14"
+    - name: Install latest dependencies
+      # no pip cache: the point is to resolve the newest releases every week
+      run: |
+        python -m pip install --upgrade pip
+        pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+        pip install --upgrade --upgrade-strategy eager .[dev]
+    - name: Log resolved versions
+      # makes it easy to diff against the last green run when this fails
+      run: pip freeze
+    - name: Test with pytest
+      run: pytest -m "not gpu" -q
