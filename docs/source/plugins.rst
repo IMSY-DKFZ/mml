@@ -63,3 +63,7 @@ testing
 ``mml-core`` provides a ``pytest`` plugin so that tests (ideally within the ``tests`` folder) may use fixtures defined in
 :mod:`mml.testing.fixtures`.
 
+Import your plugin in the ``tests/conftest.py`` (e.g. ``import mml_myplugin.activate``, as done by the template). Plugins
+register path assignments (and other components) once upon import, if this first happens during a test (e.g. due to
+plugin loading within an ``mml`` run) the ``file_manager`` fixture resets these registrations afterwards, which breaks
+all following tests depending on test selection and order.

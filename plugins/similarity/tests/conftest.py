@@ -3,6 +3,10 @@
 # SPDX-FileCopyrightText: Copyright 2024 German Cancer Research Center (DKFZ) and contributors.
 # SPDX-License-Identifier: MIT
 #
+
+# import the plugin before any test runs: path assignments (and other registrations) happen once upon import,
+# if this happened during a test, the file_manager fixture would reset them afterwards for all following tests
+import mml_similarity.activate  # noqa: F401
 import pytest
 from omegaconf import open_dict
 

@@ -83,7 +83,9 @@ def env_variables(monkeypatch, tmp_path_factory, request):
 
 @pytest.fixture
 def file_manager(tmp_path_factory, monkeypatch):
-    # store class attributes
+    # store class attributes, any path assignments added during the test are reset afterwards
+    # note: plugins register their path assignments once upon import, plugin test suites must therefore import the
+    # plugin before the tests run (e.g. "import mml_<plugin>.activate" in their conftest.py)
     assignments_backup = MMLFileManager._path_assignments.copy()
     log_path = tmp_path_factory.mktemp(basename="logging")
     results_root = tmp_path_factory.mktemp(basename="results")
