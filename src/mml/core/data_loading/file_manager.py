@@ -91,6 +91,9 @@ class MMLFileManager(Singleton):
 
     # this will store all path assignments see "add_assignment_path" for more details
     _path_assignments = {}
+    # subset of path assignments that were registered by plugins during loading (see "load_mml_plugins"), plugins are
+    # only imported once, so these must survive any reset of "_path_assignments" (e.g. by the test fixtures)
+    _plugin_path_assignments = {}
     # will store artefacts not attachable to a specific task
     GLOBAL_REUSABLE = "_TOP_LEVEL_"
 

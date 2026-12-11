@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Bug fixes
+ - path assignments registered by plugins survive the reset of the `file_manager` test fixture: plugins register 
+   them only once upon import, if this happened during a test (e.g. plugin loading within an `mml` run) the paths 
+   were lost for all following tests (`KeyError` in `construct_saving_path`, depending on test selection and order)
+
 ## 1.1.0 (12/09/2026):
 This release supports Python 3.11 - 3.14, moves to recent releases of the major dependencies and introduces (beta) 
 parameter efficient finetuning via `huggingface/peft`.

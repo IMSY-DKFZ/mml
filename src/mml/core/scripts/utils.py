@@ -256,9 +256,17 @@ def load_mml_plugins() -> None:
     if len(discovered_plugins) > 0:
         # usually logger is not yet configured by hydra, so plugins are also stored in global variable later on
         logger.info(f"Discovered plugins: {[p.name for p in discovered_plugins]}!")
+        # import here to avoid circular imports
+        from mml.core.data_loading.file_manager import MMLFileManager
+
         for plugin in discovered_plugins:
             logger.debug(f"Loading plugin {plugin.name}.")
+            known_keys = set(MMLFileManager._path_assignments)
             _ = plugin.load()
+            # remember path assignments of plugins, since a plugin module is only imported (and registers) once
+            MMLFileManager._plugin_path_assignments.update(
+                {k: v for k, v in MMLFileManager._path_assignments.items() if k not in known_keys}
+            )
             logger.debug(f"Successfully loaded plugin {plugin.name}.")
     global MML_PLUGINS_LOADED
     MML_PLUGINS_LOADED.update({p.name: version(p.module.split(".")[0]) for p in discovered_plugins})

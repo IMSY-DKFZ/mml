@@ -101,7 +101,8 @@ def file_manager(tmp_path_factory, monkeypatch):
     except KeyError:
         # some routines might clear instance by themselves
         pass
-    MMLFileManager._path_assignments = assignments_backup
+    # plugins loaded during the test registered their paths upon import, which will not happen again, so keep them
+    MMLFileManager._path_assignments = {**assignments_backup, **MMLFileManager._plugin_path_assignments}
 
 
 @pytest.fixture
