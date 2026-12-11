@@ -4,10 +4,6 @@
 # SPDX-License-Identifier: MIT
 #
 
-# pytester is used to verify fixture behaviour across tests
-pytest_plugins = ["pytester"]
-
-
 # enables a special test to check if installed tasks are consistent with their current installation code
 def pytest_addoption(parser):
     parser.addoption(
