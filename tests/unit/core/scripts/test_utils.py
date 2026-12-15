@@ -10,7 +10,7 @@ import time
 import pytest
 
 from mml.core.scripts.decorators import beta
-from mml.core.scripts.utils import Singleton, StrEnum, catch_time, throttle_logging
+from mml.core.scripts.utils import Singleton, StrEnum, catch_time, cpu_precision_fallback, throttle_logging
 
 
 def test_catch_time():
@@ -91,3 +91,21 @@ def test_beta_decorator(monkeypatch):
     # raises again, since new caller
     with pytest.warns(UserWarning, match="some message"):
         func()
+
+
+@pytest.mark.parametrize(
+    "precision, accelerator, cuda, expected",
+    [
+        ("16-mixed", "auto", False, {"precision": "32-true"}),
+        ("16-mixed", "cpu", True, {"precision": "32-true"}),
+        ("16", "auto", False, {"precision": "32-true"}),
+        ("16-mixed", "auto", True, {}),
+        ("16-mixed", "gpu", False, {}),
+        ("bf16-mixed", "cpu", False, {}),
+        ("32-true", "cpu", False, {}),
+    ],
+)
+def test_cpu_precision_fallback(monkeypatch, precision, accelerator, cuda, expected):
+    monkeypatch.setattr("torch.cuda.is_available", lambda: cuda)
+    monkeypatch.setattr("torch.backends.mps.is_available", lambda: False)
+    assert cpu_precision_fallback({"precision": precision, "accelerator": accelerator}) == expected

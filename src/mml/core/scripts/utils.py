@@ -264,6 +264,35 @@ def load_mml_plugins() -> None:
     MML_PLUGINS_LOADED.update({p.name: version(p.module.split(".")[0]) for p in discovered_plugins})
 
 
+def cpu_precision_fallback(trainer_cfg: Any) -> Dict[str, Any]:
+    """
+    Determines trainer kwargs that replace 16 bit mixed precision with full precision if training happens on CPU.
+
+    Lightning silently turns `16-mixed` into `bf16-mixed` on CPU, which is orders of magnitude slower than full
+    precision on most CPUs. This applies if `trainer.accelerator` is `cpu`, or `auto` while neither a CUDA nor an MPS
+    device is available. An explicitly requested `bf16-mixed` precision is kept.
+
+    :param trainer_cfg: the trainer config (e.g. `cfg.trainer`)
+    :return: kwargs to be passed to the trainer instantiation, empty if nothing needs to be changed
+    """
+    import torch
+
+    if str(trainer_cfg.get("precision", "32-true")) not in ("16-mixed", "16"):
+        return {}
+    accelerator = str(trainer_cfg.get("accelerator", "auto")).lower()
+    if accelerator == "auto":
+        on_cpu = not torch.cuda.is_available() and not torch.backends.mps.is_available()
+    else:
+        on_cpu = accelerator == "cpu"
+    if not on_cpu:
+        return {}
+    logger.warning(
+        "Training on CPU, falling back from 16-mixed to 32-true precision (bf16 on CPU is very slow). "
+        "Set trainer.precision=bf16-mixed explicitly to keep mixed precision on CPU."
+    )
+    return {"precision": "32-true"}
+
+
 @timeout(seconds=60)
 def ask_confirmation(message: str = "") -> bool:
     """

@@ -37,7 +37,7 @@ from mml.core.scripts.callbacks import (
     StopAfterKeyboardInterrupt,
 )
 from mml.core.scripts.exceptions import MMLMisconfigurationException
-from mml.core.scripts.utils import ARG_SEP, TAG_SEP, catch_time, throttle_logging
+from mml.core.scripts.utils import ARG_SEP, TAG_SEP, catch_time, cpu_precision_fallback, throttle_logging
 
 logger = logging.getLogger(__name__)
 
@@ -620,6 +620,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
             exp_logger = None
         # mml checkpoints contain hyperparameters that require weights_only=False, see MMLCheckpointIO
         extra_kwargs = {} if "plugins" in self.cfg.trainer else {"plugins": [MMLCheckpointIO()]}
+        extra_kwargs.update(cpu_precision_fallback(self.cfg.trainer))
         trainer = instantiate(
             self.cfg.trainer, logger=exp_logger, callbacks=cbs, enable_checkpointing=True, **extra_kwargs
         )
