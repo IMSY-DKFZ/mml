@@ -5,7 +5,6 @@
 #
 import shutil
 
-import pytest
 import torch
 from pytest_console_scripts import ScriptRunner
 
@@ -13,7 +12,6 @@ from mml.core.data_loading.file_manager import MMLFileManager
 from mml.core.scripts.model_storage import ModelStorage
 
 
-@pytest.mark.gpu
 def test_postprocess_console(
     script_runner: ScriptRunner,
     fake_task,

@@ -9,7 +9,6 @@ from mml_dimensionality.scripts.dimensionality_scheduler import DimensionalitySc
 from omegaconf import OmegaConf
 
 
-@pytest.mark.gpu
 @pytest.mark.slow
 @pytest.mark.parametrize("test_task_name", ["test_task_a", "test_task_d"])
 def test_train_probe_model(test_task_monkeypatch, mml_config, test_task_name) -> None:
