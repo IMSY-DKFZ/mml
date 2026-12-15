@@ -1,15 +1,13 @@
 # Full test & lint suite for mml-core and plugins.
 # - pull requests: core tests on the oldest and newest supported Python only, plugins on MAIN_PYTHON,
 #   plugin tests and docker build only if relevant files changed
-# - weekly schedule / manual dispatch: full Python matrix, plugins and docker build unconditionally
+# - manual dispatch (e.g. before a release): full Python matrix, plugins and docker build unconditionally
 
 name: mml full CI
 on:
   pull_request:
     branches:
       - main
-  schedule:
-    - cron: "43 4 * * 3"  # Wednesdays 04:43 UTC
   workflow_dispatch:
 
 concurrency:
@@ -62,7 +60,7 @@ jobs:
     strategy:
       matrix:
         operating-system: [ubuntu-latest]
-        # PRs test the bounds of the supported range, the full range runs weekly and on manual dispatch
+        # PRs test the bounds of the supported range, the full range runs on manual dispatch
         python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.11", "3.14"]' || '["3.11", "3.12", "3.13", "3.14"]') }}
       fail-fast: false
     steps:
