@@ -22,6 +22,18 @@ from mml.core.data_preparation.fake_task import create_fake_dset, create_fake_ta
 from mml.core.scripts.utils import throttle_logging
 
 
+def pytest_collection_modifyitems(config, items):
+    """Skips tests marked with "gpu" if no CUDA device is available (e.g. on CI runners)."""
+    import torch
+
+    if torch.cuda.is_available():
+        return
+    skip_gpu = pytest.mark.skip(reason="requires a CUDA device")
+    for item in items:
+        if "gpu" in item.keywords:
+            item.add_marker(skip_gpu)
+
+
 @pytest.fixture(scope="function")
 def fake_task(file_manager):
     dset_path = create_fake_dset()

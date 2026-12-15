@@ -6,8 +6,18 @@
 import pytest
 
 
-@pytest.mark.gpu
-@pytest.mark.parametrize("dist_measure", ["kld", "emd", "fed", "fid", "mmd", "semantic"])
+@pytest.mark.parametrize(
+    "dist_measure",
+    [
+        "kld",
+        "emd",
+        # computing the fisher information matrix takes several minutes on CPU
+        pytest.param("fed", marks=pytest.mark.gpu),
+        "fid",
+        "mmd",
+        "semantic",
+    ],
+)
 def test_dist_measures_console(script_runner, fake_task, no_plugins, dist_measure):
     ret = script_runner.run(
         [
@@ -15,6 +25,8 @@ def test_dist_measures_console(script_runner, fake_task, no_plugins, dist_measur
             "similarity",
             "tasks=fake",
             f"distance={dist_measure}",
+            # few samples keep feature extraction fast on CPU (default is 10000)
+            "sampling=extraction_minimal",
         ],
         print_result=True,
     )

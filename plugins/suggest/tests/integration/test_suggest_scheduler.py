@@ -7,14 +7,12 @@ import shutil
 
 import numpy as np
 import pandas as pd
-import pytest
 from omegaconf import OmegaConf
 
 from mml.core.data_loading.task_struct import TaskStructFactory
 from mml.core.scripts.model_storage import ModelStorage
 
 
-@pytest.mark.gpu
 def test_suggest_mode_console(
     script_runner, test_task_monkeypatch, file_manager, dummy_fake_pipeline_path, dummy_fake_model_storage_path
 ):

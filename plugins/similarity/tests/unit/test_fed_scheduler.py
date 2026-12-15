@@ -9,7 +9,6 @@ import torch
 from mml_similarity.scripts.fed_scheduler import FEDScheduler
 
 
-@pytest.mark.gpu
 def test_train_probe_model(test_task_monkeypatch, fed_config) -> None:
     fed_config.mode.subroutines = ["tune"]
     scheduler = FEDScheduler(cfg=fed_config)
@@ -17,7 +16,6 @@ def test_train_probe_model(test_task_monkeypatch, fed_config) -> None:
     assert "fc_tuned" in test_task_monkeypatch["test_task_a"].paths
 
 
-@pytest.mark.gpu
 def test_compute_fim(test_task_monkeypatch, fed_config, tmp_path) -> None:
     fed_config.mode.subroutines = ["fim"]
     scheduler = FEDScheduler(cfg=fed_config)

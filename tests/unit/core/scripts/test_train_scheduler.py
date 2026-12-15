@@ -11,7 +11,6 @@ from mml.core.scripts.pipeline_configuration import PIPELINE_CONFIG_PARTS
 from mml.core.scripts.schedulers.train_scheduler import TrainingScheduler
 
 
-@pytest.mark.gpu
 @pytest.mark.parametrize("test_task_name", ["test_task_a"])  # TODO add 'test_task_d'
 def test_train_probe_model(test_task_monkeypatch, mml_config, test_task_name) -> None:
     OmegaConf.set_struct(mml_config, False)
