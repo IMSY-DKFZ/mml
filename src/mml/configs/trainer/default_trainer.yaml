@@ -21,6 +21,7 @@ benchmark: True
 ###
 # default: 16-mixed
 #  - deactivate if not supported by hardware or high precision is required
+#  - when training on CPU, mml falls back to 32-true (lightning would use the very slow bf16-mixed instead)
 precision: 16-mixed
 ###
 # default: 10
