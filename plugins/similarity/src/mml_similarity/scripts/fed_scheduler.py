@@ -116,7 +116,7 @@ class FEDScheduler(AbstractTaskDistanceScheduler):
         data_module = self.create_datamodule(task_structs=task_struct)
         data_module.setup(stage="fit")
         loader_kwargs = data_module.get_loader_kwargs_from_cfg(phase=LearningPhase.TRAIN, task_name=task_name)
-        device = torch.device("cuda" if self.cfg.allow_gpu else "cpu")
+        device = torch.device("cuda" if self.cfg.allow_gpu and torch.cuda.is_available() else "cpu")
         embedding = compute_fisher_information_embedding(
             fim_cfg=self.cfg.distance.fim,
             model=model,

@@ -139,7 +139,7 @@ class PreprocessScheduler(AbstractBaseScheduler):
         task_creator = TaskCreator(dset_path=(self.fm.data_path / task_struct.relative_root).parent)
         task_creator.load_existent(self.fm.data_path / task_struct.relative_root)
         task_creator.dset_path = target_base
-        task_creator.infer_stats(device=torch.device("cuda") if self.cfg.allow_gpu else torch.device("cpu"))
+        task_creator.infer_stats(device=torch.device("cuda") if self.cfg.allow_gpu and torch.cuda.is_available() else torch.device("cpu"))
         task_creator.protocol(msg=f"Preprocessed with id={self.pp_id}")
         task_creator.push_and_test()
         logger.info("Finished preprocessing the data for task " + self.highlight_text(task_name))
