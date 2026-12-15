@@ -1,1 +1,1 @@
-recursive-include src/mml_???/configs *.yaml
+recursive-include src/mml_lsf/configs *.yaml
