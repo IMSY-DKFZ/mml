@@ -358,7 +358,7 @@ class MultiTaskDataModule(lightning.LightningDataModule):
             gpu_acc = isinstance(self.trainer.accelerator, CUDAAccelerator)
         except AttributeError:
             # otherwise we fall back to the main config option
-            gpu_acc = self.cfg.allow_gpu
+            gpu_acc = self.cfg.allow_gpu and torch.cuda.is_available()
         kwargs = {
             "num_workers": self.cfg.num_workers // len(self.task_structs),
             "pin_memory": gpu_acc,

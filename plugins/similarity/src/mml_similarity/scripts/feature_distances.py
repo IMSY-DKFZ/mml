@@ -87,7 +87,7 @@ def calculate_maximum_mean_discrepancy(
         logger.warning(f"High sample size {features_1.shape[0]} causes mmd calculation to be done chunk-wise.")
     splits = (features_1.shape[0] // distance_cfg.chunk_size) + 1
     results = []
-    device = torch.device("cuda") if distance_cfg.allow_gpu else torch.device("cpu")
+    device = torch.device("cuda") if distance_cfg.allow_gpu and torch.cuda.is_available() else torch.device("cpu")
     for sub_source, sub_target in zip(np.array_split(features_1, splits), np.array_split(features_2, splits)):
         source = torch.as_tensor(sub_source).to(device)
         target = torch.as_tensor(sub_target).to(device)
