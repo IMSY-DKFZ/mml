@@ -1,1 +1,1 @@
-recursive-include src/mml_inference/configs *.yaml
+recursive-include src/mml_suggest/configs *.yaml
