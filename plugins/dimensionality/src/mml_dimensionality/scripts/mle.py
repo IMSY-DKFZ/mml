@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 
 def calc_mle(cfg, dataset: TaskDataset) -> float:
-    device = torch.device("cuda") if cfg.allow_gpu else torch.device("cpu")
+    device = torch.device("cuda") if cfg.allow_gpu and torch.cuda.is_available() else torch.device("cpu")
     subsets = create_random_subsets(data_set=dataset, subset_size=cfg.sampling.sample_num)[: cfg.mode.max_subsets]
     if len(subsets[-1]) < cfg.mode.subset_min_size:
         subsets = subsets[:-1]

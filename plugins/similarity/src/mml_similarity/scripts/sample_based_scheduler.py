@@ -73,7 +73,7 @@ class SampleBasedScheduler(AbstractTaskDistanceScheduler):
         features = sample_features(
             model=model,  # type:ignore
             datamodule=datamodule,
-            device=torch.device("cuda") if self.cfg["allow_gpu"] else torch.device("cpu"),
+            device=torch.device("cuda") if self.cfg["allow_gpu"] and torch.cuda.is_available() else torch.device("cpu"),
         )
         # save features after extraction
         path = self.fm.construct_saving_path(obj=features, key="features", task_name=task_struct.name)

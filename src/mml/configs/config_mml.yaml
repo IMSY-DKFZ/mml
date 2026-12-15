@@ -55,6 +55,7 @@ seed: 42
 ###
 # default: True
 #  - whether to allow gpu usage outside lightning training, e.g. for task creation or feature extraction
+#  - has no effect if no CUDA device is available, computations then fall back to cpu
 #  - for all lightning related accelerator settings see :doc:`trainer`
 allow_gpu: True
 ###
