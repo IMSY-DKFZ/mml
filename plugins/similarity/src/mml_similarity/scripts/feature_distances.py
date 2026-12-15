@@ -45,11 +45,13 @@ def sample_features(
     task = list(model.task_structs.keys())[0]
     model = model.to(device).eval()
     features_list = []
-    for batch, batch_idx, dataloader_idx in tqdm(iter(datamodule.train_dataloader())):
-        batch_images = batch[task][Modality.IMAGE.value].to(device)
-        features = model.forward_features(batch_images).detach().cpu().numpy()
-        # add features to list
-        features_list.append(features)
+    # pure inference, no autograd graph needed (saves memory and time)
+    with torch.no_grad():
+        for batch, batch_idx, dataloader_idx in tqdm(iter(datamodule.train_dataloader())):
+            batch_images = batch[task][Modality.IMAGE.value].to(device)
+            features = model.forward_features(batch_images).cpu().numpy()
+            # add features to list
+            features_list.append(features)
     return np.concatenate(features_list, axis=0)
 
 
