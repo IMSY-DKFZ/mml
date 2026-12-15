@@ -1,18 +1,59 @@
-# This workflow will perform the full test & lint suite for mml-core with a multiple versions of Python and os
+# Full test & lint suite for mml-core and plugins.
+# - pull requests: core tests on the oldest and newest supported Python only, plugins on MAIN_PYTHON,
+#   plugin tests and docker build only if relevant files changed
+# - weekly schedule / manual dispatch: full Python matrix, plugins and docker build unconditionally
 
 name: mml full CI
 on:
   pull_request:
     branches:
       - main
+  schedule:
+    - cron: "43 4 * * 3"  # Wednesdays 04:43 UTC
+  workflow_dispatch:
+
+concurrency:
+  # a new push to a PR supersedes the running CI of that PR
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   # runners have no GPU, CPU-only torch wheels avoid downloading the CUDA libraries
   TORCH_INDEX_URL: https://download.pytorch.org/whl/cpu
-  # python version for single-version jobs (lint, plugins, coverage upload)
+  # python version for single-version jobs (lint, plugins), complements the 3.11/3.14 core tests on PRs
   MAIN_PYTHON: "3.13"
 
 jobs:
+
+  changes:
+    name: Detect relevant changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      plugins: ${{ steps.filter.outputs.plugins }}
+      docker: ${{ steps.filter.outputs.docker }}
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+    - name: Filter changed paths
+      id: filter
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: |
+        if [ "${{ github.event_name }}" != "pull_request" ]; then
+          echo "plugins=true" >> "$GITHUB_OUTPUT"
+          echo "docker=true" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+        CHANGED=$(git diff --name-only "$BASE_SHA" HEAD)
+        echo "Changed files:"; echo "$CHANGED"
+        matches() { echo "$CHANGED" | grep -qE "$1" && echo true || echo false; }
+        # plugins depend on core, so core source and dependency changes also trigger plugin tests
+        echo "plugins=$(matches '^(src/|plugins/|setup\.cfg$|pyproject\.toml$|\.github/workflows/full-CI\.yml$)')" >> "$GITHUB_OUTPUT"
+        # the docker build mainly tests the environment and installation, not the code itself
+        echo "docker=$(matches '^(Dockerfile$|\.dockerignore$|setup\.cfg$|pyproject\.toml$|MANIFEST\.in$|\.github/workflows/full-CI\.yml$)')" >> "$GITHUB_OUTPUT"
 
   test_and_coverage:
     name: Test (${{ matrix.operating-system }}, ${{ matrix.python-version }})
@@ -21,7 +62,8 @@ jobs:
     strategy:
       matrix:
         operating-system: [ubuntu-latest]
-        python-version: ["3.11", "3.12", "3.13", "3.14"]
+        # PRs test the bounds of the supported range, the full range runs weekly and on manual dispatch
+        python-version: ${{ fromJSON(github.event_name == 'pull_request' && '["3.11", "3.14"]' || '["3.11", "3.12", "3.13", "3.14"]') }}
       fail-fast: false
     steps:
     - name: Checkout
@@ -53,7 +95,7 @@ jobs:
         path: unit_test_report.xml
 
     - name: Upload coverage reports to Codecov
-      if: matrix.operating-system == 'ubuntu-latest' && matrix.python-version == env.MAIN_PYTHON
+      if: matrix.operating-system == 'ubuntu-latest' && matrix.python-version == '3.14'
       uses: codecov/codecov-action@v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
@@ -91,6 +133,8 @@ jobs:
 
   build_docker:
     name: Test docker build
+    needs: changes
+    if: needs.changes.outputs.docker == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -109,6 +153,8 @@ jobs:
 
   test_plugins:
     name: Test mml plugins
+    needs: changes
+    if: needs.changes.outputs.plugins == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -119,6 +165,11 @@ jobs:
       uses: actions/setup-python@v7
       with:
         python-version: ${{ env.MAIN_PYTHON }}
+        cache: 'pip'
+        cache-dependency-path: |
+          setup.cfg
+          plugins/*/setup.cfg
+          plugins/*/pyproject.toml
     - name: Install mml-core
       run: |
         pip install torch torchvision --index-url $TORCH_INDEX_URL
