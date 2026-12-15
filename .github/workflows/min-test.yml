@@ -12,6 +12,17 @@ on:
 permissions:
   contents: read
 
+env:
+  # runners have no GPU, CPU-only torch wheels avoid downloading the CUDA libraries
+  UV_TORCH_BACKEND: cpu
+  # uv installs into the interpreter provided by actions/setup-python
+  UV_SYSTEM_PYTHON: "1"
+
+concurrency:
+  # a new push to the same branch supersedes the running tests
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,11 +33,13 @@ jobs:
       uses: actions/setup-python@v7
       with:
         python-version: "3.11"
+    - name: Set up uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      with:
+        # cold installs take <10 s, saving the (pruned) cache would cost about as much
+        enable-cache: false
     - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-        pip install .[dev]
+      run: uv pip install torch torchvision ".[dev]"
     - name: Test with pytest
       run: |
         pytest -m "not gpu"

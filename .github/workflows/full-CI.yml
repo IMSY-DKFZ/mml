@@ -17,7 +17,9 @@ concurrency:
 
 env:
   # runners have no GPU, CPU-only torch wheels avoid downloading the CUDA libraries
-  TORCH_INDEX_URL: https://download.pytorch.org/whl/cpu
+  UV_TORCH_BACKEND: cpu
+  # uv installs into the interpreter provided by actions/setup-python
+  UV_SYSTEM_PYTHON: "1"
   # python version for single-version jobs (lint, plugins), complements the 3.11/3.14 core tests on PRs
   MAIN_PYTHON: "3.13"
 
@@ -70,13 +72,14 @@ jobs:
       uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.python-version }}
-        cache: 'pip'
-        cache-dependency-path: setup.cfg
+    - name: Set up uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      with:
+        # cold installs take <10 s, saving the (pruned) cache would cost about as much
+        enable-cache: false
 
     - name: Install all dependencies
-      run: |
-        pip install torch torchvision --index-url $TORCH_INDEX_URL
-        pip install .[dev]
+      run: uv pip install torch torchvision ".[dev]"
 
     - name: Run PyTest
       run: |
@@ -110,14 +113,16 @@ jobs:
       uses: actions/setup-python@v7
       with:
         python-version: ${{ env.MAIN_PYTHON }}
-        cache: 'pip'
-        cache-dependency-path: setup.cfg
+    - name: Set up uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      with:
+        # cold installs take <10 s, saving the (pruned) cache would cost about as much
+        enable-cache: false
 
     - name: Install all requirements
       run: |
         # keep in sync with the ruff pin of the dev extra in setup.cfg
-        pip install ruff==0.17.6
-        pip install pylint pylint-exit anybadge
+        uv pip install ruff==0.17.6 pylint pylint-exit anybadge
 
     - name: Run checks
       run: ruff check
@@ -163,22 +168,20 @@ jobs:
       uses: actions/setup-python@v7
       with:
         python-version: ${{ env.MAIN_PYTHON }}
-        cache: 'pip'
-        cache-dependency-path: |
-          setup.cfg
-          plugins/*/setup.cfg
-          plugins/*/pyproject.toml
+    - name: Set up uv
+      uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      with:
+        # cold installs take <10 s, saving the (pruned) cache would cost about as much
+        enable-cache: false
     - name: Install mml-core
-      run: |
-        pip install torch torchvision --index-url $TORCH_INDEX_URL
-        pip install .[dev]
+      run: uv pip install torch torchvision ".[dev]"
     - name: Iterate over plugins
       run: |
         cd plugins
         while IFS='' read -r LINE || [ -n "${LINE}" ]; do
           echo "Testing plugin: ${LINE}"
           cd ${LINE}
-          pip install .
+          uv pip install .
           pytest -vvv -m "not gpu"
           echo "Done testing plugin ${LINE}"
           cd ..
