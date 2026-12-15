@@ -36,10 +36,8 @@ jobs:
     - name: Set up uv
       uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       with:
-        enable-cache: true
-        cache-suffix: py3.11
-        cache-dependency-glob: |
-          setup.cfg
+        # cold installs take <10 s, saving the (pruned) cache would cost about as much
+        enable-cache: false
     - name: Install dependencies
       run: uv pip install torch torchvision ".[dev]"
     - name: Test with pytest
