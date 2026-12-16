@@ -14,6 +14,7 @@ from omegaconf import ListConfig, OmegaConf
 from mml.core.data_loading.augmentations.augmentation_module import AugmentationModule, DataFormat
 from mml.core.data_loading.task_attributes import Modality, RGBInfo
 
+#: modality names that kornia augmentations can be applied to
 KORNIA_VALID_MODALITIES = ["image", "mask", "bbox", "keypoints"]
 
 
@@ -119,7 +120,7 @@ class KorniaAugmentationModule(AugmentationModule):
         """
         Takes a config and returns a list of corresponding transforms.
 
-        :param DictConfig aug_config: see configs/augmentations/kornia.yaml for an example
+        :param ~omegaconf.DictConfig aug_config: see configs/augmentations/kornia.yaml for an example
         :return: a list of kornia transforms
         """
         aug_config = OmegaConf.to_container(aug_config, resolve=True)

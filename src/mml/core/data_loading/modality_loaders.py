@@ -62,7 +62,7 @@ class ModalityLoader(ABC):
         This method may be used to find the correct loader for a modality. It is given the entry and
         returns True if those can be handled or False if the loader does not support the provided kinds.
 
-        :param ModalityEntry entry: the entry in the sample description corresponding to the modality
+        :param ~mml.core.data_loading.task_attributes.ModalityEntry entry: the entry in the sample description corresponding to the modality
         :return: whether the loader accepts or rejects this
         """
         if self.entry_type and not isinstance(entry, self.entry_type):

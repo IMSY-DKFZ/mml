@@ -8,7 +8,7 @@ but special care has to taken since some callbacks are handled by ``mml`` itself
 handled within :meth:`~mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler.create_trainer`, there
 
   * :class:`~mml.core.scripts.callbacks.StopAfterKeyboardInterrupt` will be added automatically and prevents lightning from catching keyboard interrupts
-  * :class:`~mml.core.scripts.callbacks.MetricsTrackerCallback` will also be added if ``metrics_callback=True`` and made accessible as :attr:`~src.mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler.metrics_callback`
+  * :class:`~mml.core.scripts.callbacks.MetricsTrackerCallback` will also be added if ``metrics_callback=True`` and made accessible as :attr:`~mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler.metrics_callback`
   * :class:`~mml.core.scripts.callbacks.MMLRichProgressBar` or :class:`~mml.core.scripts.callbacks.MMLTQDMProgressBar` are used as progress bar modifications (depending on ``logging.render`` settings)
   * :class:`~mml.core.scripts.callbacks.MMLModelCheckpoint` is added multiple times as described in :meth:`~mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler.create_trainer`
 

@@ -11,7 +11,7 @@ defaults:
 mode:
   scheduler:
     ###
-    # default: :class:`~mml.core.scripts.schedulers.clean_scheduler.InfoScheduler`
+    # default: :class:`~mml.core.scripts.schedulers.info_scheduler.InfoScheduler`
     #  - the info scheduler is intended to provide fast summarizing information on data / results
     _target_: mml.core.scripts.schedulers.info_scheduler.InfoScheduler
   ###

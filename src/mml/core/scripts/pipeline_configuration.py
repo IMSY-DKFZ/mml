@@ -26,7 +26,7 @@ class PipelineCfg:
         knowledge at a later point. The intended usage is by invoking :meth:`from_cfg` on the full mml config, which
         will produce a masked copy only focussing on a subset of config keys.
 
-        :param DictConfig pipeline_cfg: a config
+        :param ~omegaconf.DictConfig pipeline_cfg: a config
         :param Optional[List[str]] restrict_keys: which config keys to focus upon
         """
         self.pipeline_cfg = pipeline_cfg
@@ -50,7 +50,7 @@ class PipelineCfg:
         """
         Extracts relevant pipeline keys from current config determined by restrict_keys.
 
-        :param DictConfig current_cfg: the FULL config to derive the pipeline configuration from
+        :param ~omegaconf.DictConfig current_cfg: the FULL config to derive the pipeline configuration from
         :param Optional[List[str]] restrict_keys: which config keys to focus upon
         :return:
         """
@@ -65,7 +65,7 @@ class PipelineCfg:
         To be used as a config manager, activates this pipeline upon the currently active mml config. When the context
         exits, the original configuration is restored.
 
-        :param DictConfig current_cfg: the currently active mml config
+        :param ~omegaconf.DictConfig current_cfg: the currently active mml config
         :return: no return value, the mml config is modified in place
         """
         # create backup for later restoration
@@ -105,7 +105,7 @@ class PipelineCfg:
         """
         Load a stores pipeline configuration (or blueprint) from path.
 
-        :param Path path: the path to the stored file
+        :param ~pathlib.Path path: the path to the stored file
         :param Optional[List[str]] pipeline_keys: which config keys to focus upon
         :return: the loaded pipeline configuration (restricted to provided pipeline keys)
         """

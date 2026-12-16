@@ -37,7 +37,7 @@ TASK_PREFIX = "TASK"
 REUSABLE_NUMBER_TAG = "#"
 
 # default strategies to determine file paths for certain computed artefacts
-# key : (type, path, enable_numbering, reusable)
+#: default path assignments of the file manager, key : (type, path, enable_numbering, reusable)
 DEFAULT_ASSIGNMENTS = {
     "parameters": (torch.nn.Module, Path("PROJ_PATH") / "PARAMETERS" / "TASK_NAME" / "model.mml", True, True),
     "img_examples": (None, Path("PROJ_PATH") / "IMG_EXAMPLES" / "TASK_NAME" / "examples.png", True, False),
@@ -57,7 +57,7 @@ class ReuseConfig:
     """
     Configuration for reusing certain artefacts from other projects or previous runs.
     During runtime this is an OmegaConf DictConfig and may contain additional entries!
-    See :meth:`_find_reusables` on how this is used.
+    See the (internal) ``MMLFileManager._find_reusables`` on how this is used.
     """
 
     blueprint: Optional[Union[str, List[str]]] = None
@@ -70,7 +70,7 @@ class RemoveConfig:
     """
     Configuration for removing certain artefacts from at the end of the run.
     During runtime this is an OmegaConf DictConfig and may contain additional entries!
-    See :meth:`remove_intermediates` on how this is used.
+    See :meth:`~mml.core.data_loading.file_manager.MMLFileManager.remove_intermediates` on how this is used.
     """
 
     img_examples: bool = False
@@ -237,7 +237,7 @@ class MMLFileManager(Singleton):
 
         :return: dict with preprocessing key and dict value that itself corresponds to dataset names as key and root
                 path as value, note that the literal string none is used for not preprocessed data
-        :rtype: Dict[str, Dict[str, Path]]
+        :rtype: Dict[str, Dict[str, ~pathlib.Path]]
         """
         all_dsets = {"none": {}}
         # first scan RAW folder -> preprocessing id is none in that case
@@ -356,7 +356,7 @@ class MMLFileManager(Singleton):
         """
         Returns TaskDescription of given task.
 
-        :param Path path: path to .json file
+        :param ~pathlib.Path path: path to .json file
         :return: loaded TaskDescription with all meta information
         """
         if not path.exists():
@@ -376,7 +376,7 @@ class MMLFileManager(Singleton):
         """
         Stores meta information of a task at the given path.
 
-        :param Path path: path to store .json file
+        :param ~pathlib.Path path: path to store .json file
         :param TaskDescription task_description: TaskDescription of a task
         :param bool omit_warning: if True will raise no warning even if the file already exists
         :return: None
@@ -402,7 +402,7 @@ class MMLFileManager(Singleton):
         Similar to load_meta, but recovers only the header information necessary to construct TaskStruct, without the
         details regarding folds and sample paths. Useful for large .json files to save time on MML initialisation.
 
-        :param Path path: path to .json file
+        :param ~pathlib.Path path: path to .json file
         :return: TaskDescription with only meta information
         """
         if not path.exists():
@@ -610,7 +610,7 @@ class MMLFileManager(Singleton):
             key is already in use
         :param Union[~pathlib.Path, str] path: the desired path to store the data, it must start either with `PROJ_PATH`
             or `TEMP_PATH`, which will later be replaced with the file managers attr:`proj_path` respectively
-            :attr:`temp_data` otherwise raises a :exc:`ValueError`. The path may use the following further
+            ``temp_data`` otherwise raises a :exc:`ValueError`. The path may use the following further
             special tokens, that will be replaced during actual path creation: `TASK_NAME` and `FILE_NAME`.
             `TASK_NAME` is a placeholder that will be replaced during
             :meth:`construct_saving_path` and is necessary for the reuse functionality (see `reusable` below).
@@ -621,7 +621,7 @@ class MMLFileManager(Singleton):
             already exists. Default: ``True``
         :param Union[bool, str] reusable: if True the paths should be reusable. This allows to set
             ``reuse.key=project`` (or even ``reuse.key=[project1,project2]`` to load from multiple projects, where the
-            last found artefact persists) when starting :mod:`mml` and automatically attach the latest path under
+            last found artefact persists) when starting ``mml`` and automatically attach the latest path under
             `PROJ_PATH/<ATTRIBUTE>/TASK_NAME` to each task structs
             `:attr:`~mml.core.data_loading.task_struct.TaskStruct.paths` dictionary with ``key`` as a key. This
             requires path to fit the format `PROJ_PATH/<ATTRIBUTE>/TASK_NAME/<some_file_name>`, where `<ATTRIBUTE>` is

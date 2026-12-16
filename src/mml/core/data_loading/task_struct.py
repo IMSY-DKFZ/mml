@@ -50,6 +50,7 @@ class TaskStruct:
         self.name = name
 
         # permanent task attributes e.g. holds task type, mean and std of train set, relative root path, etc.
+        #: type of the task (e.g. classification)
         self.task_type = task_type
         self.means = means
         self.stds = stds
@@ -66,7 +67,9 @@ class TaskStruct:
         # trained for the task, auto-augmentation, checkpoints, FIM, features, heads, etc...
         # be aware that in order to store and load them they should only consist of (stacked) default builtin types!
         # e.g. str, int, dict, list, ...
+        #: paths to artefacts of this task (e.g. extracted features), keyed by file manager assignment
         self.paths: Dict[str, Path] = {}
+        #: model storages of models trained on this task (see :class:`~mml.core.scripts.model_storage.ModelStorage`)
         self.models: List[ModelStorage] = []
 
         logger.debug(f"Created TaskStruct-object for task {self.name}.")

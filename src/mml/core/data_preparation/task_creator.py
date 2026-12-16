@@ -183,7 +183,7 @@ class TaskCreator:
         """
         Loads an existent task .json, useful prior to modifications (e.g. tagging or preprocessing).
 
-        :param Path task_path: path to task .json file
+        :param ~pathlib.Path task_path: path to task .json file
         :return: None
         """
         if task_path.suffix != ".json":
@@ -207,14 +207,14 @@ class TaskCreator:
         """
         Correctly identifies data tuples yielded by the provided data iterators.
 
-        :param Optional[List[SampleDescription]] train_iterator: all train data, provided as
+        :param Optional[List[~mml.core.data_loading.task_description.SampleDescription]] train_iterator: all train data, provided as
             dicts with (optional) keys from `~mml.core.data_loading.task_attributes.Modality`, where
             `Modality.SAMPLE_ID` is required and the corresponding value has to be unique.
             Some further potential entries are `Modality.CLASS` with `int` value,
             and `Modality.MASK` with Path to some (greyscale) image, both with vals in idx_to_class.
-        :param Optional[List[SampleDescription]] test_iterator: test data iterator, same type as train_iterator, note
+        :param Optional[List[~mml.core.data_loading.task_description.SampleDescription]] test_iterator: test data iterator, same type as train_iterator, note
             that MML expects test data to include labels (!), any label-free data is provided with unlabeled_iterator
-        :param Optional[List[SampleDescription]] unlabeled_iterator: unlabeled data iterator, same type as
+        :param Optional[List[~mml.core.data_loading.task_description.SampleDescription]] unlabeled_iterator: unlabeled data iterator, same type as
             train_iterator, can be used to either provide additional unlabeled "train data" or alternatively as
             prediction data
         :param Optional[Dict[int, str]] idx_to_class: dict mapping ints to class names (e.g.
@@ -562,7 +562,7 @@ class TaskCreator:
         Final step of task creation. Flushes the created task description and runs a test to load it.
 
         :return: the path of the written .json task description
-        :rtype: `Path`
+        :rtype: `~pathlib.Path`
         """
         if len(self.current_meta.train_samples) > 0 and set(self.current_meta.idx_to_class.values()) != set(
             self.current_meta.class_occ.keys()
@@ -837,6 +837,7 @@ def verify_mask_modality(
         class_occ[idx_to_class[pixel_val]] += 1
 
 
+#: maps each modality to the function that verifies its entries during task creation
 MODALITY_VERIFIER_MAP = {
     Modality.CLASS: verify_class_modality,
     Modality.CLASSES: verify_classes_modality,

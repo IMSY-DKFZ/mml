@@ -71,12 +71,12 @@ class MixingCallback(lightning.Callback):
     def smooth_one_hot(self, x: torch.Tensor, task: str) -> torch.Tensor:
         """
         One hot encoding for a tasks targets with smoothing controlled via
-        :attr:`~mml.core.data_loading.augmentations.mixup_cutmix.MixingCallback.label_smoothing`.
+        ``label_smoothing``.
 
         :param torch.Tensor x: batched task targets
         :param str task: name of the task
         :return: one hot encoded task targets, smoothed if
-          :attr:`~mml.core.data_loading.augmentations.mixup_cutmix.MixingCallback.label_smoothing` > 0
+          ``label_smoothing`` > 0
         """
         off_value = self.label_smoothing / self.num_classes[task]
         on_value = 1.0 - self.label_smoothing + off_value
@@ -89,7 +89,7 @@ class MixingCallback(lightning.Callback):
 
         :param torch.Tensor targets: batched task targets, first target will be mixed with last, second with second
           to last, etc.
-        :param np.ndarray lambdas: actual fractions of each mix
+        :param ~numpy.ndarray lambdas: actual fractions of each mix
         :param str task: name of the task
         :return: (optionally) smoothed and then mixed targets
         """

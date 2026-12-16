@@ -20,7 +20,7 @@ def beta(message: str = "BETA:"):
     """
     The beta decorator is used to indicate that a particular feature is in Beta. A callable or type that has
     been marked as beta will give a ``UserWarning`` when it is called or instantiated. Adopted from
-    :func:`~flash.core.utilities.stability.beta`.
+    ``flash.core.utilities.stability.beta`` of `lightning-flash <https://github.com/Lightning-Universe/lightning-flash>`_.
 
     :param str message: The message to include in the warning.
     """

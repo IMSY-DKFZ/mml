@@ -31,7 +31,9 @@ __all__ = [
     "load_env",
     "multi_threaded_p_tqdm",
     "Singleton",
+    "StrEnum",
     "LearningPhase",
+    "cpu_precision_fallback",
     "load_mml_plugins",
     "TAG_SEP",
     "ARG_SEP",
@@ -202,7 +204,7 @@ class StrEnum(str, Enum):
     """
     Type of any enumerator with allowed comparison to string invariant to cases.
 
-    Adopted from :class:`~pytorch_lightning.utilities.enums.LightningEnum`.
+    Adopted from ``LightningEnum`` of `lightning <https://github.com/Lightning-AI/pytorch-lightning>`_.
     """
 
     @classmethod

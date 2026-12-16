@@ -38,6 +38,7 @@ ALL_HEADER_KEYS = STRUCT_REQ_HEADER_KEYS + [
 # now these are all entries
 ALL_TASK_DESCRIPTION_KEYS = ALL_HEADER_KEYS + ["unlabeled_samples", "train_folds", "train_samples", "test_samples"]
 
+#: description of a single sample, mapping each modality to its entry
 SampleDescription = Dict[Modality, ModalityEntry]
 
 

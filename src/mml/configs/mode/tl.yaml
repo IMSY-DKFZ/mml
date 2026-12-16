@@ -11,7 +11,7 @@ defaults:
 mode:
   scheduler:
     ###
-    # default: :class:`~mml.core.scripts.schedulers.clean_scheduler.TransferScheduler`
+    # default: :class:`~mml.core.scripts.schedulers.transfer_scheduler.TransferScheduler`
     #  - the tl scheduler enables transfer learning, aka finetuning from an existing pretrained model
     _target_: mml.core.scripts.schedulers.transfer_scheduler.TransferScheduler
   ###

@@ -10,6 +10,7 @@ from typing import List, Union
 from mml.core.scripts.utils import StrEnum
 
 # these are the kind of values assigned to modalities in the task description samples
+#: entry of a single modality in a sample description (e.g. a class index, a list of class indices or a file path)
 ModalityEntry = Union[int, List[int], List[float], str]
 
 # these are the acceptable keywords for kornia augmentations

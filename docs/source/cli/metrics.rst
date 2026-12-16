@@ -4,7 +4,7 @@ metrics
 
 The ``metrics`` config group determines all metrics that are used to evaluate ``mml`` models. It determines a suite of
 metrics per task type. More precisely the :class:`~mml.core.data_loading.task_attributes.TaskType` is matched to
-a short string via :attr:`~mml.core.models.lightning_single_frame.CONFIG_ROUTES`. For each model head (that matches
+a short string via :attr:`~mml.core.models.lightning_single_frame.CONFIGS_ROUTES`. For each model head (that matches
 a task type) the respective `metrics.SHORT_STRING` config is instantiated.
 
 The following task type matching subdirectories exist and contain a single ``default.yaml`` file each:

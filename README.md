@@ -7,7 +7,7 @@
 [![docs status](https://readthedocs.org/projects/mml/badge/?version=latest)](https://mml.readthedocs.io/en/latest/)
 ![CI status](https://github.com/IMSY-DKFZ/mml/actions/workflows/full-CI.yml/badge.svg)
 [![pypi Badge](https://img.shields.io/pypi/v/mml-core)](https://pypi.org/project/mml-core/)
-[![license](https://img.shields.io/badge/License-MIT-green.svg?labelColor=gray)](https://github.com/ashleve/lightning-hydra-template#license)
+[![license](https://img.shields.io/badge/License-MIT-green.svg?labelColor=gray)](https://github.com/IMSY-DKFZ/mml/blob/main/LICENSE)
 <br>
 [![Python](https://img.shields.io/pypi/pyversions/mml-core.svg)](https://pypi.org/project/mml-core)
 [![pytorch](https://img.shields.io/badge/PyTorch_2.0+-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/get-started/locally/)
@@ -114,7 +114,7 @@ This library is licensed under the permissive [MIT license](https://en.wikipedia
 which is fully compatible with both **academic** and **commercial** applications.
 
 Copyright German Cancer Research Center (DKFZ) and contributors. 
-Please make sure that your usage of this code is in compliance with its [license](LICENSE.txt). 
+Please make sure that your usage of this code is in compliance with its [license](LICENSE). 
 This project is/was supported by 
 
 - (i) the German Federal Ministry of Health under the reference number 2520DAT0P1 as part of the

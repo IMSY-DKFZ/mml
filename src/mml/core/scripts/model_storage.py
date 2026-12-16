@@ -25,13 +25,13 @@ class ModelStorage:
     Lightweight wrapper for everything to reproduce, load and compare trained models. Basically consists of a path to
     a saved pipeline, a path to saved parameters and a performance value, indicating validation metric after training.
 
-    :param Path pipeline: path to a stored `~mml.core.scipts.pipeline_configuration.PipelineCfg`
-    :param Path parameters: path to stored model parameters
+    :param ~pathlib.Path pipeline: path to a stored `~mml.core.scipts.pipeline_configuration.PipelineCfg`
+    :param ~pathlib.Path parameters: path to stored model parameters
     :param float performance: validation score of the model, usually best/last epoch loss value, might be used for model selection
     :param float training_time: training time in seconds
     :param Optional[str] task: in simple supervised settings this may indicate the target task trained for
     :param Optional[int] fold: may indicate the fold number used
-    :param Dict[str, Path] predictions: (optional) predictions that have been made with this model
+    :param Dict[str, ~pathlib.Path] predictions: (optional) predictions that have been made with this model
     :param list metrics: (optional) detailed training and validation metrics
     """
 
@@ -62,7 +62,7 @@ class ModelStorage:
 
         :param Optional[TaskStruct] task_struct: task struct corresponding to the task the model was trained on, will be
          used to determine the path.
-        :param Optional[Path] path: (optional) if a path already exists for this storage, overwrite it, raises an error
+        :param Optional[~pathlib.Path] path: (optional) if a path already exists for this storage, overwrite it, raises an error
          if the presented path does not exist yet
         :param Optional[int] fold: (optional) if a fold is specified and path is None, the file name will be
          fold_{fold}.json, otherwise the file name falls back to model_storage.json.
@@ -129,8 +129,8 @@ class ModelStorage:
         """
         Counterpart to saving the storage. Creates the storage object from a file.
 
-        :param Path path: path to load the storage from
-        :param Path results_root: the current systems' results root, if not provided will be tried to be inferred
+        :param ~pathlib.Path path: path to load the storage from
+        :param ~pathlib.Path results_root: the current systems' results root, if not provided will be tried to be inferred
         :return: a model storage dataclass
         """
         # may not be inferred while the first run of reusables is processed
@@ -216,7 +216,7 @@ class EnsembleStorage:
 
         :param Optional[TaskStruct] task_struct: task struct corresponding to the task the ensemble was optimised on,
             will be used to determine the path. Either task_struct or path must be provided.
-        :param Optional[Path] path: (optional) if a path already exists for this storage, overwrite it, raises an error
+        :param Optional[~pathlib.Path] path: (optional) if a path already exists for this storage, overwrite it, raises an error
             if the presented path does not exist yet
         :param str file_name: only relevant for task_struct variant, determines the naming of the json file
         :return: the path the storage was saved to

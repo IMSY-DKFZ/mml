@@ -24,7 +24,7 @@ def init(env_path: Optional[Path] = None):
     The init function loads environment variables and mml plugins. It is recommended as first function call after
     imports within a jupyter notebook or any other interactive session to plan, process or analyze any mml experiments.
 
-    :param Optional[Path] env_path: as jupyter sometimes struggles to load `MML_ENV_PATH` it may be provided here
+    :param Optional[~pathlib.Path] env_path: as jupyter sometimes struggles to load `MML_ENV_PATH` it may be provided here
     :return:
     """
     global _MML_INTERACTIVE_INITIALIZED

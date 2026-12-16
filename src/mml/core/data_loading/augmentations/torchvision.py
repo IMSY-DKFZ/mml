@@ -77,7 +77,7 @@ class TorchvisionAugmentationModule(AugmentationModule):
         """
         Takes a config and returns a list of corresponding transforms.
 
-        :param DictConfig aug_config: see configs/augmentations/torchvision.yaml for an example, both the "cpu" and the
+        :param ~omegaconf.DictConfig aug_config: see configs/augmentations/torchvision.yaml for an example, both the "cpu" and the
             "gpu" attribute may be passed to this function.
         :param bool on_cpu: determines if the transforms will be performed on cpu (single sample in a worker) or gpu
             (batched)

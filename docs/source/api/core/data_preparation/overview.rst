@@ -16,11 +16,11 @@ The splitting of these two concepts has the following advantages:
 The modules :mod:`~mml.core.data_preparation.dset_creator` and :mod:`~mml.core.data_preparation.task_creator` hold
 the respective classes. :mod:`~mml.core.data_preparation.fake_task` is a simple instantiation of those,
 that can be used during testing. The :mod:`~mml.core.data_preparation.registry` is the central spot to administrate
-all :class:`~mml.core.data_preparation.dset_creator.DSetCreator`s and :class:`~mml.core.data_preparation.task_creator.TaskCreator`s.
+all :class:`~mml.core.data_preparation.dset_creator.DSetCreator` and :class:`~mml.core.data_preparation.task_creator.TaskCreator` instances.
 :mod:`~mml.core.data_preparation.data_archive` provides the capability to describe and arrange raw datasets, as e.g.
 to be downloaded from the web. The :mod:`~mml.core.data_preparation.archive_extractors` add support for unpacking
 archives as ``zip`` or ``rar``.
-Finally :class:`~mml.core.data_preparation.task_creator.utils` holds a bunch of convenience functions to be used while
+Finally :mod:`~mml.core.data_preparation.utils` holds a bunch of convenience functions to be used while
 creating tasks.
 
 .. toctree::

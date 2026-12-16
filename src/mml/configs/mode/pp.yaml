@@ -12,7 +12,7 @@ defaults:
 mode:
   scheduler:
     ###
-    # default: :class:`~mml.core.scripts.schedulers.clean_scheduler.PreprocessScheduler`
+    # default: :class:`~mml.core.scripts.schedulers.preprocess_scheduler.PreprocessScheduler`
     #  - the pp scheduler preprocesses the data (of all splits) for faster training and inference
     _target_: mml.core.scripts.schedulers.preprocess_scheduler.PreprocessScheduler
   ###

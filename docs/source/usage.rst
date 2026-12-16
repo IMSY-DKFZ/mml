@@ -184,7 +184,7 @@ hydra.instantiate
 The next option is to package your code. This basically requires a ``setup.cfg`` and/or ``pyproject.toml`` file in
 your project. Please refer to the `packaging documentation <https://packaging.python.org/en/latest/tutorials/packaging-projects/>`_
 for the details of this process. Assume your package is named ``foo`` and you have a module ``foo.bar`` defining a
-class ``BuzzScheduler`` (inherited from :class:`~mml.core.scripts.base_scheduler.AbstractBaseScheduler`). Then you could
+class ``BuzzScheduler`` (inherited from :class:`~mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler`). Then you could
 create a new config file ``buzz.yaml`` inside ``configs/mode`` as follows:
 
 .. code-block:: yaml
@@ -219,7 +219,7 @@ entry point
 
 If you want to modify or extend ``MML``'s behaviour outside the scope of a a single class (like the scheduler above)
 and provide e.g. additional options to some of the core functions, like a new method of
-:class:`~mml.core.scripts.base_scheduler.AbstractBaseScheduler` or automatically register a
+:class:`~mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler` or automatically register a
 :class:`~mml.core.data_preparation.task_creator.TaskCreator` to be available in mode ``create``, you can make your
 package a plugin of ``MML`` by adding the following section to your ``setup.cfg``:
 

@@ -120,7 +120,7 @@ class AllTasksInfos:
         """
         Reformat meta information and write as a csv file.
 
-        :param Path path: path to store csv file
+        :param ~pathlib.Path path: path to store csv file
         :return: None
         """
         all_tasks = sorted(self.num_samples.keys())

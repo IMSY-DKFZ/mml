@@ -109,7 +109,7 @@ def intrinsic_dim_sample_wise_double_mle(k: int, dist: np.ndarray) -> Tuple:
     Returns Levina-Bickel dimensionality estimation and the correction by MacKay-Ghahramani.
 
     :param int k: nearest neighbors to use
-    :param np.ndarray dist: array of the nearest distances
+    :param ~numpy.ndarray dist: array of the nearest distances
     :return: 2 dimensionality estimates
     """
     dist = dist[:, 1 : (k + 1)]
