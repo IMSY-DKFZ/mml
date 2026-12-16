@@ -74,8 +74,9 @@ def copy_mml_configs() -> None:
     shutil.copytree(src=source, dst=destination)
     print("Configs folder created successfully!")
     # determine env file
-    template_env = Path(__file__).parent / "example.env"
-    assert template_env.exists(), "Template for env variables not found!"
+    template_env = Path(__file__).parent / "template.env"
+    if not template_env.exists():
+        raise RuntimeError(f"Template for env variables not found at {template_env}!")
     if os.getenv("MML_ENV_PATH", None):
         env_path = Path(os.getenv("MML_ENV_PATH"))
     else:
@@ -92,8 +93,10 @@ def copy_mml_configs() -> None:
         line_idx = [line.startswith(prefix) for line in lines].index(True)
     except ValueError:
         print(f"No line in {env_path.name} starts with {prefix}. Will add a line, make sure no mess up happened!")
+        if lines and not lines[-1].endswith("\n"):
+            lines[-1] += "\n"
         lines.append(prefix)
-        line_idx = len(lines)
+        line_idx = len(lines) - 1
     # modify line
     lines[line_idx] = (
         f"{prefix}={destination.absolute()} # AUTO GENERATED FROM MML-COPY-CONF set back to "
