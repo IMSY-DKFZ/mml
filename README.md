@@ -5,127 +5,92 @@
 ![](https://raw.githubusercontent.com/IMSY-DKFZ/mml/main/docs/source/_static/mml_logo.png)
 
 [![docs status](https://readthedocs.org/projects/mml/badge/?version=latest)](https://mml.readthedocs.io/en/latest/)
-![CI status](https://github.com/IMSY-DKFZ/mml/actions/workflows/full-CI.yml/badge.svg)
+[![CI status](https://github.com/IMSY-DKFZ/mml/actions/workflows/full-CI.yml/badge.svg)](https://github.com/IMSY-DKFZ/mml/actions/workflows/full-CI.yml)
 [![pypi Badge](https://img.shields.io/pypi/v/mml-core)](https://pypi.org/project/mml-core/)
 [![license](https://img.shields.io/badge/License-MIT-green.svg?labelColor=gray)](https://github.com/IMSY-DKFZ/mml/blob/main/LICENSE)
 <br>
 [![Python](https://img.shields.io/pypi/pyversions/mml-core.svg)](https://pypi.org/project/mml-core)
 [![pytorch](https://img.shields.io/badge/PyTorch_2.0+-ee4c2c?logo=pytorch&logoColor=white)](https://pytorch.org/get-started/locally/)
-[![lightning](https://img.shields.io/badge/-Lightning_2.0+-792ee5?logo=pytorchlightning&logoColor=white)](https://pytorchlightning.ai/)
+[![lightning](https://img.shields.io/badge/-Lightning_2.0+-792ee5?logo=pytorchlightning&logoColor=white)](https://lightning.ai/docs/pytorch/stable/)
 [![hydra](https://img.shields.io/badge/Config-Hydra_1.3-89b8cd)](https://hydra.cc/) <br>
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![isort](https://img.shields.io/badge/%20imports-isort-%231674b1?style=flat&labelColor=ef8336)](https://pycqa.github.io/isort/)
-
-[//]: # (TODO CodeCov)
-
-[//]: # (TODO Pylint)
 
 </div>
 
 <br>
 
-## About
+`mml` is a research-oriented Python package for deep learning on many image tasks at once, e.g. for
+[meta-learning](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9428530) across datasets. It provides:
 
-`mml` is a research-oriented Python package which aims to provide an easy and scalable
-way of performing deep learning on multiple image tasks (see 
-[Meta-Learning](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9428530)).
+* a common format to store, load and combine RGB image datasets across task types (classification, segmentation, ...)
+* a configurable command line interface for the full pipeline, from dataset creation to training, prediction and
+  hyperparameter optimization
+* experiment management that continues aborted runs, reuses previous results and runs experiments in parallel
+* a plugin system and Python API to extend `mml` or use it interactively from scripts and notebooks
 
-It features:
-  * a clear methodology to store, load, refer, modify and combine RGB image datasets across task types (classification, segmentation, ...)
-  * a highly configurable CLI for the full deep learning pipeline
-  * a dedicated file management system, capable of continuing aborted experiments, reuse previous results and parallelize runs
-  * an api for interactive pre- and post-experiment exploration
-  * smooth integration of latest deep learning libraries ([lightning](https://github.com/Lightning-AI/lightning), [hydra](https://github.com/facebookresearch/hydra), [optuna](https://github.com/optuna/optuna), ...)
-  * easy expandability via plugins or directly hooking into runtime objects via scripts or notebooks
-  * good documentation, broad testing and ambitious goals
+It builds on [lightning](https://github.com/Lightning-AI/pytorch-lightning),
+[hydra](https://github.com/facebookresearch/hydra) and [optuna](https://github.com/optuna/optuna).
 
-Please read the [official documentation page](https://mml.readthedocs.io/en/latest/index.html) for more.
-Main author: Patrick Godau, Deutsches Krebsforschungszentrum (DKFZ) Heidelberg
+## Installation
 
-Division of Intelligent Medical Systems
+`mml` supports Python 3.11 to 3.14. Install the core package and, optionally,
+[plugins](https://mml.readthedocs.io/en/latest/api/plugins/overview.html), e.g. `mml-tasks` for ready-to-use
+datasets:
 
-Contact: patrick.godau@dkfz-heidelberg.de
-
-## Setup
-
-
-Create a virtual environment (e.g. using [conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html)) as follows:
-
-```commandline
-conda create -n mml python=3.13
-conda activate mml
+```bash
+pip install mml-core mml-tasks
 ```
 
-Now install the core of `mml` via
+`mml` reads its paths from an `mml.env` file. Create one, set at least `MML_DATA_PATH`, `MML_RESULTS_PATH` and
+`MML_LOCAL_WORKERS` in it, and point `MML_ENV_PATH` to it:
 
-```commandline
-pip install mml-core
+```bash
+mml-env-setup                          # creates mml.env in the current directory
+export MML_ENV_PATH=$(pwd)/mml.env     # e.g. add this to your shell profile or conda environment
+mml                                    # shows the mml logo if everything is set up
 ```
 
-### plugins
+See the [installation guide](https://mml.readthedocs.io/en/latest/install.html) for details, conda and docker setups
+and tab completion.
 
-Plugins extend `mml` functionality. See [here](https://mml.readthedocs.io/en/latest/api/plugins/overview.html) for a 
-list of available plugins. They are installable exactly like the previous `pip` command, just replace `mml-core` with 
-one of the plugins to install. Nevertheless, some plugins require additional setup steps. Check with the README of the 
-specific plugin for details.
+## Quick start
 
-### local environment variables
+Download and convert the MNIST dataset (provided by `mml-tasks`), preprocess it once, then train a model and predict
+the test split:
 
-`mml` relies on a `mml.env` file for relevant environment variables. There are multiple possibilities to locate this:
-
- - within your project folder (e.g. for separation of `mml` installations),
- - within your home folder or similar (e.g. for shared `mml` configs across installations)
-
-You can use `mml-env-setup` from the command line at the location you want to place your `mml.env` file:
-
-```commandline
-cd /path/to/your/config/location
-mml-env-setup
+```bash
+mml create task_list=[mnist_digit_classification]
+mml pp task_list=[mnist_digit_classification]
+mml train pivot.name=mnist_digit_classification mode.subroutines=[train,predict] mode.cv=false
 ```
 
-Now you only need to pinpoint `mml` to your `mml.env` file. This can be done via an environment variable `MML_ENV_PATH` 
-that needs to be present in the environment before starting `MML`. If you use conda this simplifies to 
+Trained models, predictions and logs are stored in `MML_RESULTS_PATH`. Nearly every aspect can be configured from the
+command line, e.g. `trainer.max_epochs=10` or `arch.name=resnet50`.
 
-```commandline
-conda env config vars set MML_ENV_PATH=/path/to/your/config/location/mml.env
-# if your file is located at the current working directory, you may instead use
-# pwd | conda env config vars set MML_ENV_PATH=$(</dev/stdin)/mml.env
-# either way this requires re-activation of environment
-conda activate mml
-# test if the path is set
-echo $MML_ENV_PATH
-```
+## Documentation
 
-You should see your path printed - if yes, continue providing the actual variables:
+The [documentation](https://mml.readthedocs.io/en/latest/) covers:
 
- - open `mml.env` in your preferred editor
- - set `MML_DATA_PATH` to the path you want to store downloaded or generated datasets later on
- - set `MML_RESULTS_PATH` to be the location you want to save your experiments in later on (plots, trained network parameters, caluclated distances, etc.).
- - set `MML_LOCAL_WORKERS` to be the number of usable (virtual) cpu cores
- - all other variables are optional for now
+* [getting started](https://mml.readthedocs.io/en/latest/usage.html) with the concepts and the CLI
+* [integrating your own data](https://mml.readthedocs.io/en/latest/index.html#use-your-own-data)
+* [all CLI options](https://mml.readthedocs.io/en/latest/cli/overview.html) and the
+  [API reference](https://mml.readthedocs.io/en/latest/api/overview.html)
+* [plugins](https://mml.readthedocs.io/en/latest/plugins.html) and how to write your own
 
-### Confirm installation
-You can confirm that `mml` was installed successful via running `mml` in the terminal, 
-which should result in a display of an MML logo.
+Changes are listed in the [changelog](CHANGELOG.md).
 
-## License
+## Contributing
 
-This library is licensed under the permissive [MIT license](https://en.wikipedia.org/wiki/MIT_License),
-which is fully compatible with both **academic** and **commercial** applications.
+Bug reports and feature requests are welcome as [GitHub issues](https://github.com/IMSY-DKFZ/mml/issues). If you want
+to contribute code, please read the [contribution guidelines](CONTRIBUTING.md).
 
-Copyright German Cancer Research Center (DKFZ) and contributors. 
-Please make sure that your usage of this code is in compliance with its [license](LICENSE). 
-This project is/was supported by 
+Main author: Patrick Godau, [Division of Intelligent Medical Systems](https://www.dkfz.de/en/imsy),
+German Cancer Research Center (DKFZ), Heidelberg. Contact: patrick.godau@dkfz-heidelberg.de
 
-- (i) the German Federal Ministry of Health under the reference number 2520DAT0P1 as part of the
-[pAItient (Protected Artificial Intelligence Innovation Environment for Patient
-Oriented Digital Health Solutions for developing, testing and evidence based
-evaluation of clinical value)](https://www.bundesgesundheitsministerium.de/ministerium/ressortforschung/handlungsfelder/forschungsschwerpunkte/digitale-innovation/modul-3-smarte-algorithmen-und-expertensysteme/paitient) project, 
-- (ii) [HELMHOLTZ IMAGING](https://helmholtz-imaging.de/), a platform of the Helmholtz Information & Data Science Incubator and 
-- (iii) the Helmholtz Association under the joint research school [“HIDSS4Health – Helmholtz 
-Information and Data Science School for Health"](https://www.hidss4health.de/)
+## Citation
 
-If you use this code in a research paper, **please cite**:
+If you use `mml` in a research paper, **please cite**:
 
 ```
 @InProceedings{Godau2021TaskF,
@@ -138,3 +103,14 @@ If you use this code in a research paper, **please cite**:
     pages="436--446"
 }
 ```
+
+## License and funding
+
+`mml` is licensed under the permissive [MIT license](LICENSE), which is compatible with both academic and commercial
+use. Copyright German Cancer Research Center (DKFZ) and contributors.
+
+This project is/was supported by the German Federal Ministry of Health under the reference number 2520DAT0P1 as part of
+the [pAItient](https://www.bundesgesundheitsministerium.de/ministerium/ressortforschung/handlungsfelder/forschungsschwerpunkte/digitale-innovation/modul-3-smarte-algorithmen-und-expertensysteme/paitient)
+project, by [HELMHOLTZ IMAGING](https://helmholtz-imaging.de/), a platform of the Helmholtz Information & Data Science
+Incubator, and by the Helmholtz Association under the joint research school
+[HIDSS4Health – Helmholtz Information and Data Science School for Health](https://www.hidss4health.de/).

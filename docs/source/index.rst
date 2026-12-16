@@ -26,7 +26,22 @@ It features:
 
 Quickstart
 ----------
-Setup ``mml`` as described in :doc:`install` and write a short script to load your data into ``mml`` as follows:
+Setup ``mml`` as described in :doc:`install`, including the ``mml-tasks`` plugin for ready-to-use datasets. The
+following commands download and convert the MNIST dataset, preprocess it once, then train a model and predict the test
+split:
+
+.. code-block:: bash
+
+    mml create task_list=[mnist_digit_classification]
+    mml pp task_list=[mnist_digit_classification]
+    mml train pivot.name=mnist_digit_classification mode.subroutines=[train,predict] mode.cv=false
+
+Trained models, predictions and logs are stored in ``MML_RESULTS_PATH``. Nearly every aspect can be configured from
+the command line (e.g. ``trainer.max_epochs=10`` or ``arch.name=resnet50``), see :doc:`usage` and :doc:`cli/overview`.
+
+Use your own data
+-----------------
+To integrate your own data, write a short script that registers it with ``mml`` as follows:
 
 .. code-block:: python
 

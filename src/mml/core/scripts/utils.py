@@ -111,7 +111,7 @@ class throttle_logging:
 
 def load_env() -> None:
     """
-    Loads the `mml.env` variables. Make sure to have renamed and adapted `example.env` beforehand. If an
+    Loads the `mml.env` variables. Make sure to have created it (e.g. via `mml-env-setup`) and adapted it beforehand. If an
     environment variable `MML_ENV_PATH` is given this file is preferred, else the default path inside the `mml`
     package is used.
 

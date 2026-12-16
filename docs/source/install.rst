@@ -27,6 +27,13 @@ Now install the core of `mml` via
 
     pip install mml-core
 
+Plugins are installed the same way. For example the ``mml-tasks`` plugin provides ready-to-use datasets (as used in
+the quickstart on the :doc:`start page <index>`):
+
+.. code-block:: bash
+
+    pip install mml-tasks
+
 .. note::
     If you want to contribute to MML we suggest to install from source: clone the ``mml`` repository and install via
     ``pip install -e .[dev,docs]`` in editable mode with the extras for documentation generation and linting tools.
@@ -56,7 +63,7 @@ default location
 If you want to use the ``default`` location, go to ``PROJECT_ROOT/src/mml`` for cloned projects or your interpreters
 site-packages for pip installed packages (you can find that with ``pip show mml-core | grep Location``), do the following
 
- * copy and rename ``example.env`` to ``mml.env``
+ * copy and rename ``template.env`` to ``mml.env``
 
 new non default location
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -68,9 +75,16 @@ you want to place your ``mml.env`` file:
 
     mml-env-setup
 
-Afterward make sure to set ``MML_ENV_PATH``, if you use conda environments, there is a
+Afterward make sure to set ``MML_ENV_PATH`` whenever you use ``mml``, e.g. by adding the following line to your shell
+profile (such as ``~/.bashrc``):
+
+.. code-block:: bash
+
+    export MML_ENV_PATH=/path/to/your/mml.env
+
+If you use conda environments, there is a
 `convenience setup <https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#setting-environment-variables>`_
-for this:
+that sets the variable whenever the environment is activated:
 
 .. code-block:: bash
 

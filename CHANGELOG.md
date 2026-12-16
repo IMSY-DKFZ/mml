@@ -33,6 +33,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - added missing API pages (postprocess scheduler, prediction merger) and documented referenced attributes 
    and constants
  - corrected outdated information (supported Python versions, docker setup, license links)
+ - the README is now a short entry point (installation, a runnable quick start with MNIST, links into the docs), 
+   detailed setup instructions live in the docs only
+ - the docs start page has the same quick start, the custom dataset example moved to "Use your own data"
+ - installation docs: setting `MML_ENV_PATH` without conda, `mml-tasks` installation, correct env template name
 
 ## 1.1.0 (12/09/2026):
 This release supports Python 3.11 - 3.14, moves to recent releases of the major dependencies and introduces (beta) 
