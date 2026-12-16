@@ -107,13 +107,15 @@ intersphinx_mapping = {
 nitpicky = True
 # these libraries do not publish an intersphinx inventory, so references to them cannot be resolved
 nitpick_ignore_regex = [
-    (r"py:.*", r"(omegaconf|albumentations|timm|peft|hydra|optuna|nngeometry)(\..*)?"),
+    (r"py:.*", r"(omegaconf|albumentations|timm|peft|hydra|optuna|nngeometry|deprecated)(\..*)?"),
 ]
 nitpick_ignore = [
-    # numpy lists its scalar types as attributes, type hints reference them as classes
+    # numpy lists its scalar types as attributes and NDArray as data, type hints reference them as classes
     ("py:class", "numpy.float64"),
-    # type variable used in a signature, type variables are not documented
+    ("py:class", "numpy._typing._array_like.NDArray"),
+    # type variables used in signatures, type variables are not documented
     ("py:class", "mml.core.scripts.utils.TSingleton"),
+    ("py:class", "T"),
 ]
 
 # some libraries re-export classes at a shorter path than the one listed in their inventory
