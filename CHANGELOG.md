@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    device is available (applies to core and plugin test suites via `mml.testing`)
 
 ### Bug fixes
+ - `mml-copy-conf` failed right after copying the configs (it looked for the env template under an outdated name), 
+   and crashed when the env file had no `MML_CONFIGS_PATH` line
  - plugin test suites import their plugin in `tests/conftest.py`: plugins register path assignments once upon import, 
    if this first happened during a test (e.g. plugin loading within an `mml` run) the `file_manager` fixture reset 
    them, so following tests failed depending on test selection and order (`KeyError` in `construct_saving_path`), 
