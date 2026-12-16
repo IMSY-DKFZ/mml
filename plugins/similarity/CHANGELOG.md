@@ -5,6 +5,13 @@ All notable changes to this plugin will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.6.1 (16/12/2026):
+
+### Bug fixes
+ - `allow_gpu=true` (the default) no longer crashes on machines without CUDA, feature extraction and the FIM
+   computation fall back to CPU
+ - feature extraction runs without autograd, reducing memory usage and runtime
+
 ## 0.6.0 (12/09/2026):
 ### Features
  - slightly improve loading logic of tuned model to generalize better

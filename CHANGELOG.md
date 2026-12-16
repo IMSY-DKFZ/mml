@@ -5,7 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 1.2.0 (16/12/2026):
+This release makes `mml` work out of the box on machines without a GPU, fixes several setup and packaging issues of
+`mml` and its plugins (e.g. `mml suggest` and `mml-copy-conf`), and revises the documentation. Released plugin
+versions: `mml-similarity` 0.6.1, `mml-dimensionality` 0.4.1, `mml-drive` 0.3.1, `mml-suggest` 0.4.1 and `mml-lsf`
+0.6.1, all other plugins are unchanged.
 
 ### Features
  - training on CPU falls back from `trainer.precision=16-mixed` to `32-true` (with a warning), lightning would 
@@ -54,10 +58,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - updated `CONTRIBUTING.md`: setup including plugins, test markers and the GPU tests that CI cannot run, building the 
    docs strictly, an overview of the CI workflows and the release process (including `CITATION.cff` and license 
    headers)
- - `CITATION.cff`: updated version and release date to 1.1.0, documentation url
+ - `CITATION.cff`: the version and release date are kept up to date, added the documentation url
  - the release checklist in `CONTRIBUTING.md` points to the `@package` guard test
  - added a `CLAUDE.md` with development commands, architecture overview and conventions for coding agents
- - releases skip plugins whose version already exists on PyPI (`publish.yml`), so unchanged plugins no longer need a 
+
+### Releases
+ - releases skip plugins whose version already exists on PyPI (`publish.yml`), so unchanged plugins no longer need a
    version bump
 
 ## 1.1.0 (12/09/2026):
