@@ -37,7 +37,7 @@ split:
     mml train pivot.name=mnist_digit_classification mode.subroutines=[train,predict] mode.cv=false
 
 Trained models, predictions and logs are stored in ``MML_RESULTS_PATH``. Nearly every aspect can be configured from
-the command line (e.g. ``trainer.max_epochs=10`` or ``arch.name=resnet50``), see :doc:`usage` and :doc:`cli/overview`.
+the command line (e.g. ``trainer.max_epochs=10`` or ``arch.name=resnet50``), see :doc:`cli_basics` and :doc:`cli/overview`.
 
 Use your own data
 -----------------
@@ -99,7 +99,7 @@ The following command installs the data, preprocesses it, trains a model and inf
     python script_name.py pp task_list=[my_task]
     python script_name.py train pivot.name=my_task mode.subroutines=[train,predict] mode.cv=false
 
-See :doc:`usage` for more details on customizing the pipeline via CLI. Note that after the ``create`` call (where
+See :doc:`cli_basics` for more details on customizing the pipeline via CLI. Note that after the ``create`` call (where
 the registered creators are needed) from now on you may omit the ``python script_name.py`` to start the ``mml``
 pipeline and instead type ``mml train ...`` instead.
 
@@ -170,24 +170,36 @@ If you use this code in a research paper, **please cite**:
 .. toctree::
    :hidden:
    :maxdepth: 1
-   :caption: Contents
+   :caption: Getting started
 
    install
    usage
-   hpo
-   plugins
-   modes
-   guides
-   extensions
-   cli/overview
-
+   concepts
+   cli_basics
 
 .. toctree::
    :hidden:
    :maxdepth: 1
-   :caption: API
+   :caption: How-to guides
 
-   api/components
+   modes
+   guides
+   hpo
+
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+   :caption: Extending mml
+
+   extensions
+   plugins
+
+.. toctree::
+   :hidden:
+   :maxdepth: 1
+   :caption: Reference
+
+   cli/overview
    api/overview
    api/plugins/overview
 

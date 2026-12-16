@@ -88,7 +88,7 @@ template: |-
   The final configuration can be displayed with the help of hydra-flags 
   (see below) and is also stored in the run folder inside the .hydra subdir.
   
-  See also: https://mml.readthedocs.io/en/latest/usage.html#basics
+  See also: https://mml.readthedocs.io/en/latest/cli_basics.html
   And: https://mml.readthedocs.io/en/latest/cli/overview.html
   
   ╔═════════════════╗
