@@ -1,13 +1,13 @@
-# MML Tasks plugin
+# mml-tasks
 
-This plugin provides a wide range of datasets and tasks, ready to be imported.
+This plugin provides a wide range of ready-to-use datasets and tasks (classification, segmentation, ...) for `mml`.
 
-> In order to create tasks 'mml' might automatically download data. It is your responsibility to take care of the 
+> In order to create tasks `mml` might automatically download data. It is your responsibility to take care of the 
 > individual licensing regulations of such data and comply with them. See the respective task creators for more details.
 
-## Install
+## Installation
 
-```commandline
+```bash
 pip install mml-tasks
 ```
 
@@ -16,17 +16,24 @@ to be set up. Based on the documentation this can be done via a `kaggle.json` fi
 or as the MML internal solution add your [credentials](https://github.com/Kaggle/kaggle-api#api-credentials) to the 
 `mml.env` file.
 
-```commandline
+```bash
 export KAGGLE_USERNAME=your_kaggle_username
 export KAGGLE_KEY=your_kaggle_api_key
 ```
 
 ## Usage
 
-Tasks can be created with the `create` mode as usual. Furthermore, mml-data provides some convenience functionality 
-to show and filter for available tasks. Type `mml-tasks --help` for more details.
+Call `mml-tasks` from the terminal to receive a report of available tasks and datasets, and to filter them. Run 
+`mml-tasks --help` for more details.
 
-## Outdated URLs
+Tasks can then be created with the `create` mode as usual, e.g.
 
-Dataset download links might become deprecated over time. Please report any outdated urls via the issue tracker and we 
-will try to fix those.
+```bash
+mml create task_list=[mnist_digit_classification]
+```
+
+## Further information
+
+Dataset download links might become deprecated over time. Please report any outdated urls via the
+[issue tracker](https://github.com/IMSY-DKFZ/mml/issues) and we will try to fix those. See also the
+[changelog](https://github.com/IMSY-DKFZ/mml/blob/main/plugins/tasks/CHANGELOG.md).

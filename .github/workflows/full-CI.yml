@@ -57,7 +57,7 @@ jobs:
         # the docker build mainly tests the environment and installation, not the code itself
         echo "docker=$(matches '^(Dockerfile$|\.dockerignore$|setup\.cfg$|pyproject\.toml$|MANIFEST\.in$|\.github/workflows/full-CI\.yml$)')" >> "$GITHUB_OUTPUT"
         # API and CLI docs are generated from docstrings and config yamls, so source changes also trigger the docs build
-        echo "docs=$(matches '^(docs/|src/|setup\.cfg$|pyproject\.toml$|\.readthedocs\.yaml$|\.github/workflows/full-CI\.yml$)')" >> "$GITHUB_OUTPUT"
+        echo "docs=$(matches '^(docs/|src/|plugins/[^/]+/README\.md$|setup\.cfg$|pyproject\.toml$|\.readthedocs\.yaml$|\.github/workflows/full-CI\.yml$)')" >> "$GITHUB_OUTPUT"
 
   test_and_coverage:
     name: Test (${{ matrix.operating-system }}, ${{ matrix.python-version }})

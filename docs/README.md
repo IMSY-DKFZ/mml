@@ -73,5 +73,8 @@ and open `docs/build/html/index.html` in your browser. The build must not report
 enabled in `conf.py`, so every unresolved reference (also in docstrings) is a warning as well. CI builds the docs the
 same way (warnings as errors) for every pull request that changes the docs, the source code or the configs.
 
+The pages of the official plugins (`docs/source/api/plugins`) include the plugin READMEs, which are also shown on PyPI.
+Edit the README of a plugin instead of its docs page, and follow the structure given in `plugins/_template/README.md`.
+
 References to third-party objects are resolved via `intersphinx_mapping` in `conf.py`. If a library does not publish
 an inventory, add it to `nitpick_ignore_regex` there instead of removing the reference.
