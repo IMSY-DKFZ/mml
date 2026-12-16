@@ -40,6 +40,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    detailed setup instructions live in the docs only
  - the docs start page has the same quick start, the custom dataset example moved to "Use your own data"
  - installation docs: setting `MML_ENV_PATH` without conda, `mml-tasks` installation, correct env template name
+ - restructured the docs into "Getting started", "How-to guides", "Extending mml" and "Reference" sections: the 
+   former "Getting started" page is split into a short overview, "Concepts" (including the former API components page) 
+   and "CLI basics"; "Hook into mml" and the pre- and post-processing part moved to "Extending mml"; modes and guides 
+   are listed in pipeline order; fixed the indentation of the scheduler code examples
 
 ## 1.1.0 (12/09/2026):
 This release supports Python 3.11 - 3.14, moves to recent releases of the major dependencies and introduces (beta) 

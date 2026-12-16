@@ -72,7 +72,9 @@ command line, e.g. `trainer.max_epochs=10` or `arch.name=resnet50`.
 
 The [documentation](https://mml.readthedocs.io/en/latest/) covers:
 
-* [getting started](https://mml.readthedocs.io/en/latest/usage.html) with the concepts and the CLI
+* [getting started](https://mml.readthedocs.io/en/latest/usage.html), the
+  [concepts](https://mml.readthedocs.io/en/latest/concepts.html) and the
+  [CLI basics](https://mml.readthedocs.io/en/latest/cli_basics.html)
 * [integrating your own data](https://mml.readthedocs.io/en/latest/index.html#use-your-own-data)
 * [all CLI options](https://mml.readthedocs.io/en/latest/cli/overview.html) and the
   [API reference](https://mml.readthedocs.io/en/latest/api/overview.html)
