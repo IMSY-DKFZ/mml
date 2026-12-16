@@ -56,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    headers)
  - `CITATION.cff`: updated version and release date to 1.1.0, documentation url
  - the release checklist in `CONTRIBUTING.md` points to the `@package` guard test
+ - added a `CLAUDE.md` with development commands, architecture overview and conventions for coding agents
  - releases skip plugins whose version already exists on PyPI (`publish.yml`), so unchanged plugins no longer need a 
    version bump
 
