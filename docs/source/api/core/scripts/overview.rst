@@ -31,6 +31,7 @@ Some ``MML`` plugins ship their own schedulers with them. In addition this sub-m
     schedulers/create_scheduler
     schedulers/preprocess_scheduler
     schedulers/train_scheduler
+    schedulers/postprocess_scheduler
     schedulers/transfer_scheduler
     schedulers/clean_scheduler
     schedulers/upgrade_scheduler

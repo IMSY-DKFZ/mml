@@ -7,11 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Features
+ - training on CPU falls back from `trainer.precision=16-mixed` to `32-true` (with a warning), lightning would 
+   otherwise use `bf16-mixed`, which is orders of magnitude slower on most CPUs, an explicit `bf16-mixed` is kept
+ - `mml.core.scripts.utils.cpu_precision_fallback` exposes this logic, e.g. for trainers instantiated manually
+ - the `gpu` pytest marker now means "requires a CUDA device", such tests are skipped automatically if no CUDA 
+   device is available (applies to core and plugin test suites via `mml.testing`)
+
 ### Bug fixes
  - plugin test suites import their plugin in `tests/conftest.py`: plugins register path assignments once upon import, 
    if this first happened during a test (e.g. plugin loading within an `mml` run) the `file_manager` fixture reset 
    them, so following tests failed depending on test selection and order (`KeyError` in `construct_saving_path`), 
    the plugin template and the plugin docs describe this for third-party plugins
+ - `allow_gpu=true` (the default) no longer crashes on machines without CUDA, computations outside lightning 
+   (preprocessing statistics, similarity feature extraction and FIM, dimensionality estimation) fall back to CPU
+ - feature extraction in `mml-similarity` runs without autograd, reducing memory usage and runtime
+
+### Plugins
+ - `mml-suggest`: the package was missing its `mode/suggest` config (outdated `MANIFEST.in`), so `mml suggest` failed 
+   for non-editable installs (e.g. from PyPI)
+ - `mml-lsf`: fixed the placeholder package name in `MANIFEST.in`
+
+### Documentation
+ - fixed all broken references in the docs and docstrings, the docs now build without warnings in nitpicky mode
+ - added missing API pages (postprocess scheduler, prediction merger) and documented referenced attributes 
+   and constants
+ - corrected outdated information (supported Python versions, docker setup, license links)
 
 ## 1.1.0 (12/09/2026):
 This release supports Python 3.11 - 3.14, moves to recent releases of the major dependencies and introduces (beta) 

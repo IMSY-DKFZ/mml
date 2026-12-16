@@ -22,6 +22,6 @@ name: ${now:%Y-%m-%d}/${now:%H-%M-%S}
 ###
 # default: None (literally)
 #  - to be specified during runtime
-#  - this will be the :attr:`~mml.core.scripts.schedulers.base_scheduler.BaseScheduler.active_step_naming` of the scheduler
+#  - this will be the :attr:`~mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler.active_step_naming` of the scheduler
 #  - see :meth:`~mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler.create_trainer` for more on this
 version: None

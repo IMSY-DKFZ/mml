@@ -48,10 +48,10 @@ class TaskDataset(Dataset):
         The TaskDataset initialization loads all meta information on the task and selects active split + fold. This
         choice can later be changed by the 'select_samples' method.
 
-        :param Path root: Path to TASKXXX_name.json file of task to load.
+        :param ~pathlib.Path root: Path to TASKXXX_name.json file of task to load.
         :param DataSplit split: one of 'train', 'val', 'full_train' and 'test'
         :param int fold: irrelevant if 'test' split, inactive fold in 'train' split and only active fold in 'val' split
-        :param Optional[A.Compose] transform: :mod:albumentation compose transform to be applied on samples
+        :param Optional[~albumentations.Compose] transform: :mod:albumentation compose transform to be applied on samples
         :param int caching_limit: this corresponds to the number of max images cached
         :param Optional[Dict[Modality, ModalityLoader]]: a dict of ModalityLoaders for this task, if None are given a
             default set of loaders is used

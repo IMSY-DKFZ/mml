@@ -98,11 +98,11 @@ def render_labeled_grid(
     """
     Takes a grid of images and strings and returns a matplotlib figure.
 
-    :param Sequence[Sequence[Union[torch.Tensor, np.ndarray, str]]] img_grid: list of lists, containing images as
+    :param Sequence[Sequence[Union[torch.Tensor, ~numpy.ndarray, str]]] img_grid: list of lists, containing images as
       numpy arrays or torch tensors and potentially strings
     :param Optional[List[str]] col_labels: (optional) labels for the columns of the grid
     :return: a matplotlib figure with given column titles and rendered images / text
-    :rtype: plt.Figure
+    :rtype: ~matplotlib.figure.Figure
     """
     if col_labels is None:
         col_labels = [None for _ in img_grid[0]]

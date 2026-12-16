@@ -101,7 +101,7 @@ def plot_kamada_kawai(
     """
     Returns a figure with a task graph generated from provided task distances.
 
-    :param Union[pd.DataFrame, Path] distances:
+    :param Union[pd.DataFrame, ~pathlib.Path] distances:
     :param Optional[Dict[str, int]] color_map:
     :param Optional[Dict[int, str]] legend_map:
     :param Optional[Dict[str, str]] border_map: (optional) give task nodes in the graph a certain border color

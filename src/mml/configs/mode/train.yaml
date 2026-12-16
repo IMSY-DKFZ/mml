@@ -12,7 +12,7 @@ defaults:
 mode:
   scheduler:
     ###
-    # default: :class:`~mml.core.scripts.schedulers.clean_scheduler.TrainingScheduler`
+    # default: :class:`~mml.core.scripts.schedulers.train_scheduler.TrainingScheduler`
     #  - the train scheduler performs model training, as well as optionally testing and prediction
     _target_: mml.core.scripts.schedulers.train_scheduler.TrainingScheduler
   ###

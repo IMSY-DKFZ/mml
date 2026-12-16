@@ -55,7 +55,7 @@ before the experiment. The ``activate.py`` file may for example
   * add the plugin's config folder to the configs search path of ``mml`` to add new config options from cli
   * add path assignments to the :class:`~mml.core.data_loading.file_manager.MMLFileManager` via :meth:`~mml.core.data_loading.file_manager.MMLFileManager.add_assignment_path`
   * register :class:`~mml.core.data_preparation.dset_creator.DSetCreator`'s or :class:`~mml.core.data_preparation.task_creator.TaskCreator`'s via :func:`~mml.core.data_preparation.registry.register_dsetcreator` and :func:`~mml.core.data_preparation.registry.register_taskcreator`
-  * add or overwrite methods of existing classes like :class:`~mml.core.scripts.base_scheduler.AbstractBaseScheduler`
+  * add or overwrite methods of existing classes like :class:`~mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler`
   * or simply import modules (from ``stuff``) that do so themselves
 
 testing

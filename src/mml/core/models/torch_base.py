@@ -32,8 +32,8 @@ class BaseModel(torch.nn.Module, ABC):
     def __init__(self, **kwargs):
         """
         The base class for MML models. Derived classes must implement the following methods:
-         - :meth:`_init_model` - for backbone initialization
-         - :meth:`_create_head` - for head creation
+         - ``_init_model`` - for backbone initialization
+         - ``_create_head`` - for head creation
          - :meth:`supports` - reporting supported task types
          - :meth:`forward` - the models forward pass through backbone and all heads
          - :meth:`forward_features`  - alternative usage as feature extractor
@@ -162,7 +162,7 @@ class BaseModel(torch.nn.Module, ABC):
         frozen (the .requires_grad attribute of the tensors is set to false) while only the smaller adapters are kept
         trainable.
 
-        :param PeftConfig peft_cfg: PEFTConfig instance, see
+        :param ~peft.PeftConfig peft_cfg: PEFTConfig instance, see
             `huggingface/peft <https://github.com/huggingface/peft/tree/main>`_
         :return: None, since model is mofified in place
         """
@@ -214,7 +214,7 @@ class BaseModel(torch.nn.Module, ABC):
         `lightning <https://github.com/Lightning-AI/lightning>`_). Detail can be found in
         :meth:`~mml.core.models.torch_base.BaseModel.save_checkpoint`.
 
-        :param Union[Path, str] param_path: path to load checkpoint from
+        :param Union[~pathlib.Path, str] param_path: path to load checkpoint from
         :return:
         """
         state = torch.load(param_path, weights_only=False)
@@ -237,7 +237,7 @@ class BaseModel(torch.nn.Module, ABC):
         """
         Save a model checkpoint.
 
-        :param Union[Path, str] param_path: path to store checkpoint
+        :param Union[~pathlib.Path, str] param_path: path to store checkpoint
         :return:
         """
         state = {name: head.state_dict() for name, head in self.heads.items()}

@@ -29,7 +29,7 @@ def default_file_copy(archive: DataArchive, folder: Path) -> None:
     Default extraction is to fall back to a simple copy for files (e.g. sometimes plain .csv files are shared).
 
     :param DataArchive archive: DataArchive to extract.
-    :param Path folder: target folder.
+    :param ~pathlib.Path folder: target folder.
     :return:
     """
     shutil.copy2(str(archive.path), str(folder))
@@ -40,7 +40,7 @@ def default_folder_copy(archive: DataArchive, folder: Path) -> None:
     Default extraction is to fall back to a simple copy for folders (e.g. for very small datasets).
 
     :param DataArchive archive: DataArchive to extract.
-    :param Path folder: target folder.
+    :param ~pathlib.Path folder: target folder.
     :return:
     """
     if not archive.keep_top_level:
@@ -59,7 +59,7 @@ def zip_extractor(archive: DataArchive, folder: Path) -> None:
     Extraction for ZIP files.
 
     :param DataArchive archive: DataArchive to extract.
-    :param Path folder: target folder.
+    :param ~pathlib.Path folder: target folder.
     :return:
     """
     with ZipFile(archive.path) as myzip:
@@ -100,7 +100,7 @@ def rar_extractor(archive: DataArchive, folder: Path) -> None:
     Extraction for RAR files.
 
     :param DataArchive archive: DataArchive to extract.
-    :param Path folder: target folder.
+    :param ~pathlib.Path folder: target folder.
     :return:
     """
     try:
@@ -119,7 +119,7 @@ def tar_extractor(archive: DataArchive, folder: Path) -> None:
     Extraction for TAR files.
 
     :param DataArchive archive: DataArchive to extract.
-    :param Path folder: target folder.
+    :param ~pathlib.Path folder: target folder.
     :return:
     """
     with tarfile.open(archive.path, "r") as mytar:
@@ -147,7 +147,7 @@ def unpack_files(archives: List[DataArchive], target: Path) -> None:
     as well as folders.
 
     :param List[DataArchive] archives: List of data archives.
-    :param Path target: Target folder path.
+    :param ~pathlib.Path target: Target folder path.
     :return: None
     """
     if not target.exists():
@@ -184,7 +184,7 @@ def ask_password(file: Optional[Path] = None) -> str:
     """Lets user input a password to decrypt a data file
 
     :param file: The file to unpack
-    :type file: Optional[Path]
+    :type file: Optional[~pathlib.Path]
     :return: password
     :rtype: str
     """
@@ -206,7 +206,7 @@ def is_encrypted(zipfile: ZipFile) -> bool:
     """Checks whether a ZipFile is password protected
 
     :param zipfile: file to check
-    :type zipfile: ZipFile
+    :type zipfile: ~zipfile.ZipFile
     :return: True if password protected, False otherwise
     :rtype: bool
     """

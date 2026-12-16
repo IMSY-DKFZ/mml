@@ -11,7 +11,7 @@ def load_dim(path: Path) -> int:
     """
     Loads the dimensionality of a task, provided the storage path of that information.
 
-    :param Path path:
+    :param ~pathlib.Path path:
     :return:
     """
     with open(path, "r") as file:

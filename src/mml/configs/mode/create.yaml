@@ -12,7 +12,7 @@ defaults:
 mode:
   scheduler:
     ###
-    # default: :class:`~mml.core.scripts.schedulers.clean_scheduler.CreateScheduler`
+    # default: :class:`~mml.core.scripts.schedulers.create_scheduler.CreateScheduler`
     #  - the clean scheduler assists in getting rid of file artifacts, reducing disk usage by mml
     _target_: mml.core.scripts.schedulers.create_scheduler.CreateScheduler
   ###

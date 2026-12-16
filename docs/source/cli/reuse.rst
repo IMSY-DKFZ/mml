@@ -2,7 +2,7 @@ reuse
 =====
 
 The ``reuse`` config group determines the :class:`~mml.core.data_loading.file_manager.MMLFileManager`'s behaviour at
-the beginning of an experiment. Through the :meth:`~mml.core.data_loading.file_manager.MMLFileManager._find_reusables`
+the beginning of an experiment. Through its (internal) ``_find_reusables``
 method the :class:`~mml.core.data_loading.file_manager.MMLFileManager` loads existing data as specified. When the
 :class:`~mml.core.data_loading.task_struct.TaskStructFactory` creates a
 :class:`~mml.core.data_loading.task_struct.TaskStruct` in

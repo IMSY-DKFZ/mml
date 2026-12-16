@@ -93,7 +93,63 @@ intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
     "torch": ("https://pytorch.org/docs/main/", None),
     "numpy": ("https://numpy.org/doc/stable", None),
+    "lightning": ("https://lightning.ai/docs/pytorch/stable/", None),
+    "torchmetrics": ("https://lightning.ai/docs/torchmetrics/stable/", None),
+    "torchvision": ("https://docs.pytorch.org/vision/stable/", None),
+    "matplotlib": ("https://matplotlib.org/stable/", None),
+    "pandas": ("https://pandas.pydata.org/docs/", None),
+    "PIL": ("https://pillow.readthedocs.io/en/stable/", None),
+    "kornia": ("https://kornia.readthedocs.io/en/latest/", None),
+    "segmentation_models_pytorch": ("https://smp.readthedocs.io/en/latest/", None),
 }
+
+# report every unresolved reference (also those in docstrings), CI builds with warnings as errors
+nitpicky = True
+# these libraries do not publish an intersphinx inventory, so references to them cannot be resolved
+nitpick_ignore_regex = [
+    (r"py:.*", r"(omegaconf|albumentations|timm|peft|hydra|optuna|nngeometry|deprecated)(\..*)?"),
+]
+nitpick_ignore = [
+    # numpy lists its scalar types as attributes and NDArray as data, type hints reference them as classes
+    ("py:class", "numpy.float64"),
+    ("py:class", "numpy._typing._array_like.NDArray"),
+    # type variables used in signatures, type variables are not documented
+    ("py:class", "mml.core.scripts.utils.TSingleton"),
+    ("py:class", "T"),
+]
+
+# some libraries re-export classes at a shorter path than the one listed in their inventory
+_REFERENCE_ALIASES = {
+    "lightning.Trainer": "lightning.pytorch.trainer.trainer.Trainer",
+    "lightning.LightningModule": "lightning.pytorch.core.LightningModule",
+    "lightning.LightningDataModule": "lightning.pytorch.core.LightningDataModule",
+    "lightning.Callback": "lightning.pytorch.callbacks.Callback",
+}
+
+
+def _resolve_reference_aliases(app, env, node, contnode):
+    """Retries unresolved references to re-exported third-party classes with their documented path."""
+    from sphinx.ext import intersphinx
+
+    target = node.get("reftarget")
+    if target in _REFERENCE_ALIASES:
+        node["reftarget"] = _REFERENCE_ALIASES[target]
+        return intersphinx.missing_reference(app, env, node, contnode)
+    return None
+
+
+def _replace_dataclass_factory_defaults(app, what, name, obj, options, signature, return_annotation):
+    """Dataclass fields with a default_factory show up as "<factory>" default, which is not valid Python. Sphinx then
+    falls back to a naive signature parser that breaks type annotations apart, so "..." is shown instead."""
+    if signature and "<factory>" in signature:
+        return signature.replace("<factory>", "..."), return_annotation
+    return None
+
+
+def setup(app):
+    app.connect("missing-reference", _resolve_reference_aliases)
+    app.connect("autodoc-process-signature", _replace_dataclass_factory_defaults)
+
 
 autoclass_content = "class"
 autodoc_class_signature = "separated"

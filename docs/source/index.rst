@@ -20,7 +20,8 @@ It features:
 
 
 .. note::
-    MML is still considered in Beta stage, which means any feedback is highly appreciated!
+    Feedback is highly appreciated! Please report bugs and request features via
+    `GitHub issues <https://github.com/IMSY-DKFZ/mml/issues>`_.
 
 
 Quickstart
@@ -99,7 +100,7 @@ Here is a small comparison to python packages that are close to ``mml``:
 Author and Contributors
 -------------------------
 
-Feel free to leave **bug reports** or **feature requests**:
+Feel free to leave **bug reports** or **feature requests** on `GitHub <https://github.com/IMSY-DKFZ/mml/issues>`_.
 
 Main author (>99%):
 
@@ -142,8 +143,8 @@ If you use this code in a research paper, **please cite**:
    :target: https://github.com/IMSY-DKFZ/mml
 .. |PyPI Badge| image:: https://img.shields.io/pypi/v/mml-core
    :target: https://pypi.org/project/mml-core/
-.. |Python Badge| image:: https://img.shields.io/badge/python-3.10-informational
-   :target: https://www.python.org/doc/versions/
+.. |Python Badge| image:: https://img.shields.io/pypi/pyversions/mml-core.svg
+   :target: https://pypi.org/project/mml-core/
 .. |Docs Badge| image:: https://readthedocs.org/projects/mml/badge/?version=latest
    :target: https://mml.readthedocs.io/en/latest/
 .. |Style Badge| image:: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json

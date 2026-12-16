@@ -111,7 +111,7 @@ class AlbumentationsAugmentationModule(AugmentationModule):
         """
         Takes a config and returns a list of corresponding transforms.
 
-        :param DictConfig aug_config: see configs/augmentations/default.yaml for an example, the "cpu" attribute is what
+        :param ~omegaconf.DictConfig aug_config: see configs/augmentations/default.yaml for an example, the "cpu" attribute is what
             has to be passed to this function.
         :return: a list of albumentation transforms
         """

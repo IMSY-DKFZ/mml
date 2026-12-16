@@ -16,7 +16,7 @@ def render_confusion_matrix(cm: npt.NDArray[np.float64], classes: List[str]) -> 
     """
     Returns a matplotlib figure containing the plotted confusion matrix.
 
-    :param ~np.ndarray cm: the n by n confusion matrix with integer entries
+    :param ~numpy.ndarray cm: the n by n confusion matrix with integer entries
     :param List[str] classes: list of class names (same order as in the axes of the cm)
     :return: matplotlib figure rendered the cm
     """

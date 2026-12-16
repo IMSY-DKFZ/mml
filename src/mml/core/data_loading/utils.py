@@ -15,7 +15,7 @@ def one_hot_mask(mask: torch.Tensor, num_classes: int) -> torch.Tensor:
 
     :param torch.Tensor mask: the mask to be transformed (B x H x W), values must be below num_classes
     :param int num_classes: the number of classes
-    :raises ValError: if mask values are outside [0, ..., num_classes - 1]
+    :raises ValueError: if mask values are outside [0, ..., num_classes - 1]
     :return: a batched one-hot encoding like (B x C x H x W)
     :rtype: torch.Tensor
     """

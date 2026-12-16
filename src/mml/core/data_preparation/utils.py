@@ -33,7 +33,7 @@ def download_file(path_to_store: Path, download_url: str, file_name: str) -> Non
     """
     Downloads file and places it accordingly. Skips finished downloads.
 
-    :param Path path_to_store:
+    :param ~pathlib.Path path_to_store:
     :param str download_url:
     :param str file_name:
     :return: None
@@ -133,7 +133,7 @@ def get_iterator_and_mapping_from_image_dataset(
     Utility func for the reoccurring case, that classification datasets are ordered as in
     :class:`~torchvision.datasets.ImageFolder`. The iterator will store the file stem of the image as id.
 
-    :param Path root: root path
+    :param ~pathlib.Path root: root path
     :param Optional[bool] dup_id_flag: (optional) flag for same filenames in different classes
     :param Optional[List[str]] classes: (optional) list defining classes, if not given any dir will be used as class
     :return: data iterator and idx_to_class as used for TaskCreator.find_data
@@ -210,7 +210,7 @@ def get_iterator_from_unlabeled_dataset(root: Path) -> List[SampleDescription]:
     Utility func for the reoccurring case, that unlaballed data is simply organised in a single folder. The iterator
     will store the file stem of the image as id.
 
-    :param Path root: root path
+    :param ~pathlib.Path root: root path
     :return: data iterator as used for TaskCreator.find_data
     """
     data_iterator = []

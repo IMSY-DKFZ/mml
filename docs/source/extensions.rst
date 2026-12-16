@@ -10,7 +10,7 @@ Scheduler
 Writing a new scheduler allows you to completely design new processes inside ``mml`` while leveraging all of its
 infrastructure and seamlessly integrate with existing procedures. New schedules are implemented by inheriting from the
 :class:`~mml.core.scripts.schedulers.base_scheduler.AbstractBaseScheduler`. Several examples are provided in the
-:mod:`~mml.core.scripts.schedulers` module, as well as scattered through some :doc:`plugins`. The first step would be to
+:doc:`api/core/scripts/overview` module, as well as scattered through some :doc:`plugins`. The first step would be to
 consider the atomic steps of the scheduler. Usually they incorporate the interaction with a single or few tasks and
 produce some sort of artifact as result of calculations (e.g. a trained model, extracted features, visualizations, ...).
 Let's assume there are two atomic steps: ``step_a`` and ``step_b``, where the first one runs on every task of the task
@@ -99,9 +99,9 @@ Adding a new :class:`~mml.core.data_loading.task_attributes.Modality` and/or a n
   * add your modality and task type to the respective ``Enum`` classes at :mod:`~mml.core.data_loading.task_attributes`
   * make sure to provide the correct entry in :meth:`~mml.core.data_loading.task_attributes.TaskType.requires`
   * if a new modality is used:
-    * provide a :class:`~mml.core.data_loading.ModalityLoader` class and link it correctly in the configs (`config/loaders`)
+    * provide a :class:`~mml.core.data_loading.modality_loaders.ModalityLoader` class and link it correctly in the configs (`config/loaders`)
     * write a verifier (see :mod:`~mml.core.data_preparation.task_creator`) and add it to the :attr:`~mml.core.data_preparation.task_creator.MODALITY_VERIFIER_MAP`
-    * check compatibility with `kornia <https://github.com/kornia/kornia/blob/33cffcd33ee73e4a3006469d24518ca0c75c3a02/kornia/constants.py#L56>`_ and`albumentations <https://github.com/albumentations-team/albumentations/blob/main/albumentations/core/transforms_interface.py#L162>`_, specifically ensure compatibility with :attr:`~mml.core.data_loading.task_attributes.KORNIA_VALID_MODALITIES`
+    * check compatibility with `kornia <https://github.com/kornia/kornia/blob/33cffcd33ee73e4a3006469d24518ca0c75c3a02/kornia/constants.py#L56>`_ and`albumentations <https://github.com/albumentations-team/albumentations/blob/main/albumentations/core/transforms_interface.py#L162>`_, specifically ensure compatibility with :attr:`~mml.core.data_loading.augmentations.kornia.KORNIA_VALID_MODALITIES`
   * if a new task type is used:
     * add the target modality to the :class:`~mml.core.data_loading.task_struct.TaskStruct` target property
     * add heads that handle that task type to the model you intend to use

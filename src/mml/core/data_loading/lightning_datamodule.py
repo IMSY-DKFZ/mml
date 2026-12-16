@@ -36,7 +36,7 @@ logger = logging.getLogger(__name__)
 class MultiTaskDataModule(lightning.LightningDataModule):
     """
     This class wraps one or multiple :class:`~mml.core.data_loading.task_dataset.TaskDataset` s for lightning.
-    Given the respective :class:`~mml.core.data_loading.task_structs.TaskStruct` s it takes care of setting up all
+    Given the respective :class:`~mml.core.data_loading.task_struct.TaskStruct` s it takes care of setting up all
     correct data splits. It particularly interprets the following elements of the config:
 
      * `loaders`: the :class:`~mml.core.data_loading.modality_loaders.ModalityLoader` s

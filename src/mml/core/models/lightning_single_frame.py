@@ -39,7 +39,7 @@ from mml.core.visualization.utils import undo_image_normalization
 
 logger = logging.getLogger(__name__)
 
-# determines the config parts in loss and metrics that correspond to the task types
+#: determines the config parts in loss and metrics that correspond to the task types
 CONFIGS_ROUTES = {
     TaskType.CLASSIFICATION: "cls",
     TaskType.MULTILABEL_CLASSIFICATION: "mlcls",
@@ -61,11 +61,11 @@ class SingleFrameLightningModule(lightning.LightningModule):
 
         :param List[TaskStruct] task_structs: :class:`~mml.core.data_loading.task_struct.TaskStruct` for all tasks that
             the model shall interact upon
-        :param DictConfig cfg: the main config file, will use multiple config groups (e.g., arch, loss, sampling,
+        :param ~omegaconf.DictConfig cfg: the main config file, will use multiple config groups (e.g., arch, loss, sampling,
             logging, tta, metrics, ..)
         :param Optional[List[float]] task_weights: if provided this determines a specific weighting of tasks for the
             loss, if `None` all tasks contribute equally
-        :param Optional[Path] load_parameters: if given will load model and weights, this ignores the current `cfg.arch`
+        :param Optional[~pathlib.Path] load_parameters: if given will load model and weights, this ignores the current `cfg.arch`
             and if any of the task_structs has already a model head with the loaded model it will be reused (otherwise
             a new head is created for every task)
         """
@@ -289,7 +289,7 @@ class SingleFrameLightningModule(lightning.LightningModule):
         :param Dict[str, torch.Tensor] logits: logits as provided by model :meth:step
         :param Dict[str, torch.Tensor] targets: targets as provided by :meth:step
         :param LearningPhase phase: may be either train, val or test, used to access underlying
-            :class:`~mml.core.data_loading:task_dataset:TaskDataset` and as a logging prefix
+            :class:`~mml.core.data_loading.task_dataset.TaskDataset` and as a logging prefix
         :return:
         """
         if self.is_tuning:
@@ -421,7 +421,7 @@ class SingleFrameLightningModule(lightning.LightningModule):
         Logging utility for showing the confusion matrix of each epoch. Each logging also resets the cm in preparation
         for the next epoch.
 
-        :param LeaningPhase phase: currently active learning phase to separate train, val and test
+        :param ~mml.core.scripts.utils.LearningPhase phase: currently active learning phase to separate train, val and test
         :return:
         """
         # check config

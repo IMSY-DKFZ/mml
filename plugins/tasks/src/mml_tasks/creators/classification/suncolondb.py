@@ -77,7 +77,7 @@ def create_task(dset_path: Path) -> None:
     """Creates task for suncolondb classification
 
     :param dset_path: Path to dataset
-    :type dset_path: Path
+    :type dset_path: ~pathlib.Path
     """
     task_creator = TaskCreator(
         dset_path=dset_path,

@@ -10,7 +10,7 @@ Data loading from a task is layered in three:
   * :class:`~mml.core.data_loading.lightning_datamodule.MultiTaskDataModule` holds different splits of (potentially) multiple task, deals with transforms and provides the dataloaders
 
 Furthermore :mod:`~mml.core.data_loading.file_manager` holds the central :class:`~mml.core.data_loading.file_manager.MMLFileManager`.
-:mod:`~mml.core.data_loading.augmentations` deals with data augmentations.
+:doc:`augmentations/overview` deals with data augmentations.
 :mod:`~mml.core.data_loading.task_attributes` declares task meta information
 formats as they are needed by the central :mod:`~mml.core.data_loading.task_description`.
 :mod:`~mml.core.data_loading.modality_loaders` implement the reading operations for different

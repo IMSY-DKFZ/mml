@@ -1,12 +1,12 @@
 Installation
 ============
 
-The setup start with the preparation of the `virtual environment <Virtual environment_>`_, followed by
-setting your personal system and users `local variables <Local variables_>`_. After `testing <Test installation_>`_
+The setup start with the preparation of the `virtual environment <Virtual environment_>`__, followed by
+setting your personal system and users `local variables <Local variables_>`__. After `testing <Test installation_>`__
 your installation you may want to follow some of the optional parts, like
-`config copy <Config copy_>`_ within your project, `tab completion <Tab completion_>`_ to increase
+`config copy <Config copy_>`__ within your project, `tab completion <Tab completion_>`__ to increase
 CLI convenience or install any of the :doc:`plugins`.
-For a quick start without manual installation you may also be interested in using the ``mml`` `docker image <Docker_>`_.
+For a quick start without manual installation you may also be interested in using the ``mml`` `docker image <Docker_>`__.
 
 
 Virtual environment
@@ -125,7 +125,7 @@ If this is the case or you just want more fine-grained control on the config opt
 ``mml`` has been cloned from the repository).
 Conveniently this can be achieved by simply navigating to your desired configs root folder (likely your project root folder)
 and type ``mml-copy-conf`` to navigate you through this process. Recall that your ``mml.env`` file (see
-`above <Local variables_>`_) **remains** at the specified location.
+`above <Local variables_>`__) **remains** at the specified location.
 
 .. note::
     Alternatively if you make your code installable, you can write :doc:`plugins` and just add custom config parts
@@ -143,18 +143,22 @@ Docker
 ------
 
 .. note::
-    The ``mml`` docker image is not yet published to a public container-registry. You may build it yourself though.
+    There is no published ``mml`` docker image (yet), but you can build it yourself from the repository.
 
 prerequisites
 ~~~~~~~~~~~~~
 
-For building docker images and running containers you will need docker installed on your system. As ``mml`` depends on using a GPU you will need the nvidia-container-toolkit as well - see `install guide <https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html>`_ for installation instructions and further information.
+For building docker images and running containers you will need docker installed on your system. To use a GPU inside
+the container you will need the nvidia-container-toolkit as well - see
+`install guide <https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html>`_ for
+installation instructions and further information.
 
 
 building the mml image
 ~~~~~~~~~~~~~~~~~~~~~~
 
-We recommend using prebuilt images from the ``mml`` container-registry. However, if you need a custom configuration or just want to build the image yourself you can do so. Adapt the ``Dockerfile`` in the base directory of ``mml`` to your requirements. This will most probably be the used python version, as well as the number of workers and other parameters in the ``mml.env`` file.
+Clone the ``mml`` repository and adapt the ``Dockerfile`` in its base directory to your requirements if necessary,
+e.g. the Python version or the number of workers (``NUM_WORKERS``) written to the ``mml.env`` file inside the image.
 Build the image by running:
 
 .. code-block:: bash
@@ -165,8 +169,7 @@ Build the image by running:
 running the container
 ~~~~~~~~~~~~~~~~~~~~~
 
-If you have access to the ``mml`` container-registry or built the image yourself and installed all necessary prerequisites you're ready to go.
-To start your container just run:
+Once the image is built, start a container (omit ``--gpus=all`` if you do not use a GPU):
 
 .. code-block:: bash
 

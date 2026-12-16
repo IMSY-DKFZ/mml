@@ -73,6 +73,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
         :param cfg: configs of the current run
         :param available_subroutines: available subroutines of inherited scheduler
         """
+        #: the full (hydra) config of the current run
         self.cfg = cfg
         logger.debug("Creating schedule...")
         subroutines = list(self.cfg.mode.subroutines)
@@ -88,6 +89,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
             )
         self.subroutines = subroutines
         # the active step naming variable will always be updated to the actual scheduler step and used for logging
+        #: name of the currently executed step (used e.g. as version of the tensorboard logger)
         self.active_step_naming = "init"
         # try to acquire running lock
         self.lock_path = Path(os.getcwd()) / "lock.tmp"
@@ -112,6 +114,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
                 "running multiple schedulers, make sure to correctly tear down the file manager ("
                 "usually during finish_exp) by calling clear_instance() on the file manager."
             )
+        #: the file manager instance, handles all paths of the run (see :class:`~mml.core.data_loading.file_manager.MMLFileManager`)
         self.fm = MMLFileManager.instance(
             proj_path=Path(self.cfg["proj_path"]),
             data_path=Path(self.cfg["data_dir"]),
@@ -121,6 +124,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
         )
         # the return value will be returned by the 'run' method, allowing for blackbox optimisation, it is recommended
         # to set this in the subroutine finishing instructions
+        #: value returned by :meth:`run`, e.g. the objective for hyperparameter optimization
         self.return_value = None
         # apply tagging.all and tagging.variants to tasks:
         if self.cfg.tagging.all:
@@ -155,6 +159,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
             self.cfg.task_list = tmp_tasklist
             logger.info(f"Found {sum(mod_dic.values())} duplicates in task list and modified their names.")
         # setting of pivot dataset
+        #: name of the pivot task, if given via ``pivot.name``
         self.pivot = self.cfg.pivot.name
         if self.pivot:
             # handle pivot specific tags
@@ -184,7 +189,9 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
         self.task_factory = TaskStructFactory(self.cfg, load=False)
 
         # managing the scheduler
+        #: planned subroutine steps (callables), executed in this order by :meth:`run`
         self.commands: List[Callable[[...], None]] = []
+        #: positional arguments for each entry in :attr:`commands`
         self.params: List[List[...]] = []
         self.planned_schedule = self.fm.log_path / "scheduler_plan.txt"
         self.status_log = self.fm.log_path / "scheduler_log.txt"
@@ -293,7 +300,9 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
                     ]
                 )
         # hold callback references
+        #: metrics callback of the latest trainer from :meth:`create_trainer` (if requested)
         self.metrics_callback: Optional[MetricsTrackerCallback] = None
+        #: (non time based) checkpoint callback of the latest trainer from :meth:`create_trainer`
         self.checkpoint_callback: Optional[ModelCheckpoint] = None
         # finalize initialisation
         self._run_after_init_hooks()
@@ -409,7 +418,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
 
          * :meth:`~mml.core.scripts.schedulers.postprocess_scheduler.PostprocessScheduler.after_preparation_hook`
          * :meth:`~mml.core.scripts.schedulers.preprocess_scheduler.PreprocessScheduler.after_preparation_hook`
-         * :meth:`~mml_similarity.scripts.abstract_task_distance_scheduler.AbstractTaskDistanceScheduler.after_preparation_hook`
+         * ``AbstractTaskDistanceScheduler.after_preparation_hook`` of the ``mml-similarity`` plugin
         """
         pass
 
@@ -427,7 +436,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
 
          * :meth:`~mml.core.scripts.schedulers.postprocess_scheduler.PostprocessScheduler.after_preparation_hook`
          * :meth:`~mml.core.scripts.schedulers.preprocess_scheduler.PreprocessScheduler.after_preparation_hook`
-         * :meth:`~mml_similarity.scripts.abstract_task_distance_scheduler.AbstractTaskDistanceScheduler.after_preparation_hook`
+         * ``AbstractTaskDistanceScheduler.after_preparation_hook`` of the ``mml-similarity`` plugin
         """
         pass
 
@@ -535,7 +544,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
         :param bool metrics_callback: (optional) if true creates and also a metric callback
         :return: trainer instance, the callbacks can be accessed through the scheduler attributes
             :attr:`metrics_callback` and :attr:`checkpoint_callback`
-        :rtype: Union[Tuple[pl.Trainer, ModelCheckpoint], Tuple[pl.Trainer, ModelCheckpoint, MetricsTrackerCallback]]
+        :rtype: Union[Tuple[~lightning.Trainer, ~lightning.pytorch.callbacks.ModelCheckpoint], Tuple[~lightning.Trainer, ~lightning.pytorch.callbacks.ModelCheckpoint, MetricsTrackerCallback]]
         """
         cbs = []
         # if not monitoring a specific metric, only save last epoch
@@ -688,7 +697,7 @@ class AbstractBaseScheduler(metaclass=abc.ABCMeta):
 
         :param List[TaskStruct] task_structs: list of task structs to construct lightning module
         :param Optional[List[float]] task_weights: (optional) list of task weights to weigh loss
-        :param Optional[Path] load_parameters: (optional) path to load model weights
+        :param Optional[~pathlib.Path] load_parameters: (optional) path to load model weights
         :return: LightningModule instance
         """
         if any([Modality.IMAGE not in struct.modalities for struct in task_structs]):

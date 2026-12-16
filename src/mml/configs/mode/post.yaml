@@ -13,7 +13,7 @@ defaults:
 mode:
   scheduler:
     ###
-    # default: :class:`~mml.core.scripts.schedulers.clean_scheduler.PostprocessScheduler`
+    # default: :class:`~mml.core.scripts.schedulers.postprocess_scheduler.PostprocessScheduler`
     #  - the post scheduler postprocesses mml models by calibration and ensembling
     _target_: mml.core.scripts.schedulers.postprocess_scheduler.PostprocessScheduler
   ###

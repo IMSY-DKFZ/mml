@@ -12,7 +12,7 @@ defaults:
 mode:
   scheduler:
     ###
-    # default: :class:`~mml.core.scripts.schedulers.clean_scheduler.UpgradeScheduler`
+    # default: :class:`~mml.core.scripts.schedulers.upgrade_scheduler.UpgradeScheduler`
     #  - the upgrade scheduler assists in migrating your database between different versions of ``mml``
     #  - whenever a backward compatibility breaking version is released (with respect to data and/or results) this scheduler may resolve upcoming issues
     _target_: mml.core.scripts.schedulers.upgrade_scheduler.UpgradeScheduler
