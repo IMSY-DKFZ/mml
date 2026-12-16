@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    are listed in pipeline order; fixed the indentation of the scheduler code examples
  - updated `CONTRIBUTING.md`: setup including plugins, test markers and the GPU tests that CI cannot run, building the 
    docs strictly, an overview of the CI workflows and the release process
+ - releases skip plugins whose version already exists on PyPI (`publish.yml`), so unchanged plugins no longer need a 
+   version bump
 
 ## 1.1.0 (12/09/2026):
 This release supports Python 3.11 - 3.14, moves to recent releases of the major dependencies and introduces (beta) 

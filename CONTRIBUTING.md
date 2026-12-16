@@ -142,18 +142,21 @@ The workflows live in [`.github/workflows`](.github/workflows):
 
 ## Releases
 
-Releases are published to PyPI by pushing a version tag. Every release publishes `mml-core` **and all plugins** 
-listed in [`plugins/index.txt`](plugins/index.txt), and publishing fails for versions that already exist on PyPI.
+Releases are published to PyPI by pushing a version tag. Every release publishes `mml-core` and the plugins listed in 
+[`plugins/index.txt`](plugins/index.txt) whose version is not yet on PyPI. Unchanged plugins keep their version and 
+are skipped.
 
-1. Bump the version of `mml-core` (`VERSION` in `src/mml/__init__.py`) and of **every** plugin (`VERSION` in 
-   `plugins/<name>/src/mml_<name>/__init__.py`), adapt the `mml-core` requirement of the plugins if needed
-2. In [CHANGELOG.md](CHANGELOG.md) and the plugin changelogs, replace `Unreleased` by the version and date (e.g. 
-   `## 1.2.0 (24/12/2026):`)
+1. Bump the version of `mml-core` (`VERSION` in `src/mml/__init__.py`) and of every plugin that changed since its last 
+   release (`VERSION` in `plugins/<name>/src/mml_<name>/__init__.py`), adapt the `mml-core` requirement of those 
+   plugins if needed. A changed plugin without a version bump is silently skipped.
+2. In [CHANGELOG.md](CHANGELOG.md) and the changelogs of the changed plugins, replace `Unreleased` by the version and 
+   date (e.g. `## 1.2.0 (24/12/2026):`)
 3. Run `full-CI.yml` manually on the release branch and `pytest -m gpu` on a machine with a CUDA device
 4. Merge the release branch into `main`
-5. Push a release candidate tag (e.g. `1.2.0rc1`) on `main`: `test-publish.yml` publishes all packages to 
+5. Push a release candidate tag (e.g. `1.2.0rc1`) on `main`: `test-publish.yml` publishes the new versions to 
    [TestPyPI](https://test.pypi.org/project/mml-core/), check that they install and work
-6. Push the release tag (e.g. `1.2.0`): `publish.yml` publishes all packages to [PyPI](https://pypi.org/project/mml-core/)
+6. Push the release tag (e.g. `1.2.0`): `publish.yml` publishes `mml-core` and the new plugin versions to 
+   [PyPI](https://pypi.org/project/mml-core/)
 7. Create a GitHub release for the tag, with the changelog entries as description
 
 ## License
