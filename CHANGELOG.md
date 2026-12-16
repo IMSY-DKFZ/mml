@@ -44,6 +44,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    former "Getting started" page is split into a short overview, "Concepts" (including the former API components page) 
    and "CLI basics"; "Hook into mml" and the pre- and post-processing part moved to "Extending mml"; modes and guides 
    are listed in pipeline order; fixed the indentation of the scheduler code examples
+ - all plugin READMEs follow a common structure (see `plugins/_template/README.md`) and are included in the docs, 
+   instead of separate docs pages that had drifted; missing content (e.g. `mml-dimensionality` usage, `mml-sql` study 
+   handling) was merged into the READMEs
 
 ## 1.1.0 (12/09/2026):
 This release supports Python 3.11 - 3.14, moves to recent releases of the major dependencies and introduces (beta) 

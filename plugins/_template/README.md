@@ -1,4 +1,4 @@
-# MML Plugin template
+# MML plugin template
 
 You may use this template to design new MML plugins. Follow the steps to make sure maximum compatibility:
 
@@ -15,16 +15,35 @@ You may use this template to design new MML plugins. Follow the steps to make su
    you must remove it.
  - Place any logic to load your plugins features into MML runtime within ROOT/src/mml_TODO/activate.py, e.g. taskcreator 
    imports to create registry entries or any modification of MML components.
- - Lastly do not forget to provide a meaningful README.md, you can find a small template below.
+ - Lastly replace this README.md with a meaningful one, based on the template below.
 
-# MML ??? plugin
+## README template
 
-This plugin provides ???
+All official plugins use the following structure. The README is shown on PyPI and included in the `mml` docs, so:
 
-# Install
+ - use absolute links (e.g. `https://github.com/IMSY-DKFZ/mml/...`), relative links break on PyPI and in the docs
+ - use `bash`, `python`, `yaml` or `text` as language of code blocks
+ - keep one `#` heading (the title) and use `##` and `###` below it
 
-TODO
+````markdown
+# mml-TODO
 
-# Usage
+One or two sentences on what the plugin adds to `mml`.
 
-TODO
+## Installation
+
+```bash
+pip install mml-TODO
+```
+
+Additional requirements and `mml.env` variables, if any.
+
+## Usage
+
+The new modes, configs or commands, with short examples.
+
+## Further information
+
+Background, references, license notes and the
+[changelog](https://github.com/IMSY-DKFZ/mml/blob/main/plugins/TODO/CHANGELOG.md).
+````
