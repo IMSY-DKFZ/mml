@@ -1,10 +1,15 @@
-# MML LSF plugin
+# mml-lsf
 
-This plugin provides LSF cluster support on the specific setting of the DKFZ GPU cluster.
+This plugin provides support for clusters managed by the LSF job scheduler, tailored to the setting of the DKFZ GPU 
+cluster. It
 
-# Install
+ * derives the number of workers from the host a job runs on (does not interfere with local host settings)
+ * plans `MMLJobDescription` jobs with the necessary LSF prefixes via `LSFSubmissionRequirements`
+ * submits jobs, e.g. from notebooks, via the `LSFJobRunner`
 
-```commandline
+## Installation
+
+```bash
 pip install mml-lsf
 ```
 
@@ -12,7 +17,7 @@ If you want to use the submission features of `mml_lsf.runner.LSFJobRunner` you 
 (not required by any of the other features of this plugin):
 
   * install sshpass for providing ssh with password
-      ```commandline
+      ```bash
       sudo apt install sshpass
       ```
   * set the following variables in your mml.env (alternatively provide them manually to `mml_lsf.runner.LSFJobRunner`)
@@ -20,15 +25,15 @@ If you want to use the submission features of `mml_lsf.runner.LSFJobRunner` you 
     * `export MML_CLUSTER_HOST=...`  (a LSF submission host)
     * `export MML_CLUSTER_WORKER=...`  (a cluster worker node)
 
-# Usage
+## Usage
 
 First and foremost it automatically ensures the number of workers used by MML to be conforming to 
 the node the job will be executed (see `mml_lsf.workers`). In addition, it provides a suitable implementation 
 for job planning on the LSF cluster, taking care of all necessary prefixes to the CLI (see 
-`mml_lsf.requirements`). Finally, it offers the `LSFJobRunner` to automatically submit job. Alternatively it is also 
+`mml_lsf.requirements`). Finally, it offers the `LSFJobRunner` to automatically submit jobs. Alternatively it is also 
 possible to submit via pre-rendering into a local file and ssh file tunneling.
 
-## Usage with `sshpass'
+### Usage with `sshpass`
 
 ```python
 from mml.core.scripts.utils import load_env
@@ -52,11 +57,11 @@ reqs = LSFSubmissionRequirements(
 runner = LSFJobRunner() 
 job = MMLJobDescription(prefix_req=reqs, mode='info', config_options={})  # simple job "mml info"
 job.run(runner=runner)  # will submit job (no password prompt)
-job2 = MMLJobDescription(prefix_req=reqs, mode='train', config_options={})  # another job "mml info"
+job2 = MMLJobDescription(prefix_req=reqs, mode='train', config_options={})  # another job "mml train"
 job2.run(runner=runner) # will submit job (no password prompt)
 ```
 
-## Usage with file tunneling
+### Usage with file tunneling
 
 ```python
 from mml_lsf.requirements import LSFSubmissionRequirements
@@ -86,9 +91,10 @@ write_out_commands(cmd_list=cmds, name='exp1')
 
 Now submit these jobs via:
 
-```commandline
+```bash
 ssh AD_USER@SUBMISSION_HOST 'bash -s' < /path/to/exp1.txt
 ```
 
+## Further information
 
-
+See the [changelog](https://github.com/IMSY-DKFZ/mml/blob/main/plugins/lsf/CHANGELOG.md).

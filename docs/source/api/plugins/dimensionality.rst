@@ -1,6 +1,4 @@
-mml-dimensionality plugin
-=========================
+.. The content of this page is maintained in the plugin README, which is also shown on PyPI.
 
-Compute approximate dimension of task manifolds. Based on "The Intrinsic Dimensionaity of Images and Its Impact On
-Learning" by Phillip Pope, Chen Zhu, Ahmed Abdelkader, Micah Goldblum, Tom Goldstein (ICLR 2021, spotlight). See their
-code: https://github.com/ppope/dimensions
+.. include:: ../../../../plugins/dimensionality/README.md
+   :parser: myst_parser.sphinx_

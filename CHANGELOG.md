@@ -44,6 +44,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    former "Getting started" page is split into a short overview, "Concepts" (including the former API components page) 
    and "CLI basics"; "Hook into mml" and the pre- and post-processing part moved to "Extending mml"; modes and guides 
    are listed in pipeline order; fixed the indentation of the scheduler code examples
+ - all plugin READMEs follow a common structure (see `plugins/_template/README.md`) and are included in the docs, 
+   instead of separate docs pages that had drifted; missing content (e.g. `mml-dimensionality` usage, `mml-sql` study 
+   handling) was merged into the READMEs
  - updated `CONTRIBUTING.md`: setup including plugins, test markers and the GPU tests that CI cannot run, building the 
    docs strictly, an overview of the CI workflows and the release process (including `CITATION.cff` and license 
    headers)
