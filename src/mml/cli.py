@@ -21,7 +21,7 @@ def main() -> None:
 
 def copy_mml_env_file() -> None:
     """
-    This CLI command sets up an `mml.env` file at your current location, based on the `example.env` file shipped with
+    This CLI command sets up an `mml.env` file at your current location, based on the `template.env` file shipped with
     `mml`.
     """
     if os.getenv("MML_ENV_PATH", None):
