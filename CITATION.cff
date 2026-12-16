@@ -13,7 +13,7 @@ identifiers:
     value: 10.1007/978-3-030-87202-1_42
     description: Task fingerprinting
 repository-code: "https://github.com/IMSY-DKFZ/mml"
-url: 'https://fill-in-the-documentation.de'
+url: 'https://mml.readthedocs.io'
 abstract: >-
   Code for generating task fingerprints, working with
   various heterogeneous datasets and integration of timm,
@@ -22,5 +22,5 @@ keywords:
   - Meta Learning
   - task fingerprinting
 license: MIT
-version: 1.0.4
-date-released: '2025-05-02'
+version: 1.1.0
+date-released: '2026-09-12'

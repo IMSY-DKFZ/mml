@@ -143,5 +143,6 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: dist/
-          skip-existing: false
+          # unchanged plugins keep their version, which already exists on PyPI and is skipped
+          skip-existing: true
           verbose: true
