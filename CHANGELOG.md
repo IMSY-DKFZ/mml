@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - `mml-suggest`: the package was missing its `mode/suggest` config (outdated `MANIFEST.in`), so `mml suggest` failed 
    for non-editable installs (e.g. from PyPI)
  - `mml-lsf`: fixed the placeholder package name in `MANIFEST.in`
+ - `mml-drive`: `mml create` no longer fails if `MML_NW_DRIVE` is not set, datasets are then downloaded as usual
 
 ### Documentation
  - fixed all broken references in the docs and docstrings, the docs now build without warnings in nitpicky mode

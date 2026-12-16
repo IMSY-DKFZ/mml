@@ -9,7 +9,8 @@ want to avoid redundant downloading of raw datasets.
 After installing this plugin via `pip` you need to mount a network drive. On that network drive there needs to reside 
 the following file structure: `MedicalMetaLearner/DOWNLOADS`. You may copy contents of your local 
 `MML_DATA_PATH/DOWNLOADS` into that folder to provide the downloaded files to others. Every user that wants to download 
-is required to add `export MML_NW_DRIVE=path/to/drive/root` to their `mml.env` file.
+needs to add `export MML_NW_DRIVE=path/to/drive/root` to their `mml.env` file. Without `MML_NW_DRIVE`, `mml create` 
+downloads datasets as usual.
 
 # Usage
 

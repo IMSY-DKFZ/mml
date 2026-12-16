@@ -18,17 +18,23 @@ logger = logging.getLogger(__name__)
 
 def prepare_exp(self: CreateScheduler) -> None:
     """
-    New implementation of create schedulers prepare experiment method.
+    New implementation of create schedulers prepare experiment method. Copies raw dataset downloads from the network
+    drive given by ``MML_NW_DRIVE``. If the variable is not set, nothing is copied and datasets are downloaded as usual.
 
     :param CreateScheduler self: the scheduler instance
     :return:
     """
-    try:
-        nw_drive = Path(os.getenv("MML_NW_DRIVE", None))
-    except TypeError:
-        raise MMLMisconfigurationException("MML_NW_DRIVE environment variable is not set. Please add to your mml.env")
+    logger.info("Starting task creation!")
+    nw_drive_var = os.getenv("MML_NW_DRIVE")
+    if not nw_drive_var:
+        logger.info("MML_NW_DRIVE is not set in your mml.env, will not look for datasets on a network drive.")
+        return
+    nw_drive = Path(nw_drive_var)
     if not nw_drive.exists():
-        raise FileNotFoundError(f"MML_NW_DRIVE (={nw_drive}) does not exist")
+        raise MMLMisconfigurationException(
+            f"MML_NW_DRIVE (={nw_drive}) does not exist. Is the network drive mounted? Unset MML_NW_DRIVE in your "
+            f"mml.env to download datasets without the network drive."
+        )
     nw_downloads = nw_drive / "MedicalMetaLearner" / "DOWNLOADS"
     if not nw_downloads.exists():
         raise RuntimeError("Did someone delete the MML network drive data?")
