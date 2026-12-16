@@ -156,7 +156,13 @@ jobs:
           context: .
           file: ./Dockerfile
           push: false
+          load: true
           tags: "test"
+
+      - name: Check that mml and all plugins are installed in the image
+        run: |
+          docker run --rm test mml --version
+          docker run --rm test bash -c 'for p in core $(cat plugins/index.txt); do pip show "mml-$p" > /dev/null && echo "mml-$p installed" || { echo "mml-$p missing"; exit 1; }; done'
 
   build_docs:
     name: Build docs

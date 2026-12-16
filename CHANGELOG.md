@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    other comments (e.g. a license header added to a new config), which would put the config in the wrong package
 
 ### Bug fixes
+ - the docker image did not contain any plugins (their installation was a `CMD`, which never ran during the 
+   build), it now installs all plugins together with `mml`; the CI docker build checks this
  - `mml-copy-conf` failed right after copying the configs (it looked for the env template under an outdated name), 
    and crashed when the env file had no `MML_CONFIGS_PATH` line
  - plugin test suites import their plugin in `tests/conftest.py`: plugins register path assignments once upon import, 
@@ -53,6 +55,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
    docs strictly, an overview of the CI workflows and the release process (including `CITATION.cff` and license 
    headers)
  - `CITATION.cff`: updated version and release date to 1.1.0, documentation url
+ - the release checklist in `CONTRIBUTING.md` points to the `@package` guard test
+ - added a `CLAUDE.md` with development commands, architecture overview and conventions for coding agents
  - releases skip plugins whose version already exists on PyPI (`publish.yml`), so unchanged plugins no longer need a 
    version bump
 
