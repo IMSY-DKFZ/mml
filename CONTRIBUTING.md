@@ -151,13 +151,23 @@ are skipped.
    plugins if needed. A changed plugin without a version bump is silently skipped.
 2. In [CHANGELOG.md](CHANGELOG.md) and the changelogs of the changed plugins, replace `Unreleased` by the version and 
    date (e.g. `## 1.2.0 (24/12/2026):`)
-3. Run `full-CI.yml` manually on the release branch and `pytest -m gpu` on a machine with a CUDA device
-4. Merge the release branch into `main`
-5. Push a release candidate tag (e.g. `1.2.0rc1`) on `main`: `test-publish.yml` publishes the new versions to 
+3. Update `version` and `date-released` in [CITATION.cff](CITATION.cff)
+4. Update the license headers with [add-license-header](https://pypi.org/project/add-license-header/) 
+   (`pip install add-license-header`), from the repository root:
+   ```bash
+   find . -type f \( -iname \*.py -o -iname \*.ini -o -iname \*.toml -o -iname \*.yaml \) -not -path "./.tox/*" -exec add-license-header --license-file license_header.template --create-year 2024 --single-year-if-same {} \;
+   ```
+   This adds headers to new files and sets the current year as edit year in all others. **Check new config files 
+   afterwards:** the tool puts the header at the very top of a file without one, but Hydra only reads the 
+   `# @package ...` directive if it is the first line. Below the license header it is silently ignored and the config 
+   ends up in the wrong package, so move the directive back to the top (as in the existing configs).
+5. Run `full-CI.yml` manually on the release branch and `pytest -m gpu` on a machine with a CUDA device
+6. Merge the release branch into `main`
+7. Push a release candidate tag (e.g. `1.2.0rc1`) on `main`: `test-publish.yml` publishes the new versions to 
    [TestPyPI](https://test.pypi.org/project/mml-core/), check that they install and work
-6. Push the release tag (e.g. `1.2.0`): `publish.yml` publishes `mml-core` and the new plugin versions to 
+8. Push the release tag (e.g. `1.2.0`): `publish.yml` publishes `mml-core` and the new plugin versions to 
    [PyPI](https://pypi.org/project/mml-core/)
-7. Create a GitHub release for the tag, with the changelog entries as description
+9. Create a GitHub release for the tag, with the changelog entries as description
 
 ## License
 
