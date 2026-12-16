@@ -61,13 +61,17 @@ key:
 
 ## Building Docs
 
-After any update to the docs, building them locally and visually inspecting the output is required. No errors should be 
-reported by `sphinx` during the build-process. Run these commands from within the `docs` directory:
+After any update to the docs, building them locally and visually inspecting the output is required. Install the docs
+extra (`pip install -e .[docs]`) and run these commands from within the `docs` directory:
 
 ```bash
 make clean
-make html
+make html SPHINXOPTS="-W --keep-going"
 ```
 
-and open `docs/build/html/index.html` in your browser. After the PR has been sent an automated pipeline will run tests
-and build the docs.
+and open `docs/build/html/index.html` in your browser. The build must not report any warnings: `nitpicky` mode is
+enabled in `conf.py`, so every unresolved reference (also in docstrings) is a warning as well. CI builds the docs the
+same way (warnings as errors) for every pull request that changes the docs, the source code or the configs.
+
+References to third-party objects are resolved via `intersphinx_mapping` in `conf.py`. If a library does not publish
+an inventory, add it to `nitpick_ignore_regex` there instead of removing the reference.
