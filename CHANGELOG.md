@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - `mml.core.scripts.utils.cpu_precision_fallback` exposes this logic, e.g. for trainers instantiated manually
  - the `gpu` pytest marker now means "requires a CUDA device", such tests are skipped automatically if no CUDA 
    device is available (applies to core and plugin test suites via `mml.testing`)
+ - a unit test guards the `# @package` directive of all core and plugin configs: Hydra silently ignores it below 
+   other comments (e.g. a license header added to a new config), which would put the config in the wrong package
 
 ### Bug fixes
  - `mml-copy-conf` failed right after copying the configs (it looked for the env template under an outdated name), 
