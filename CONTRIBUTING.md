@@ -160,7 +160,9 @@ are skipped.
    This adds headers to new files and sets the current year as edit year in all others. **Check new config files 
    afterwards:** the tool puts the header at the very top of a file without one, but Hydra only reads the 
    `# @package ...` directive if it is the first line. Below the license header it is silently ignored and the config 
-   ends up in the wrong package, so move the directive back to the top (as in the existing configs).
+   ends up in the wrong package, so move the directive back to the top (as in the existing configs). The unit test 
+   [`tests/unit/test_config_headers.py`](tests/unit/test_config_headers.py) checks this for all core and plugin 
+   configs, so CI fails if a directive is missed.
 5. Run `full-CI.yml` manually on the release branch and `pytest -m gpu` on a machine with a CUDA device
 6. Merge the release branch into `main`
 7. Push a release candidate tag (e.g. `1.2.0rc1`) on `main`: `test-publish.yml` publishes the new versions to 
